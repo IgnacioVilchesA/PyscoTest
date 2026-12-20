@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Evaluaciones | PsychoTest{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 fw-bold mb-1">Evaluaciones</h1>
+        <p class="text-secondary mb-0">Pruebas disponibles y preguntas.</p>
+    </div>
+    <a href="{% url 'instrumento_nuevo' %}" class="btn btn-primary">Nueva prueba</a>
+</div>
+<div class="row g-3">
+    {% for instrumento in instrumentos %}
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h2 class="h5">{{ instrumento.nombre }}</h2>
+                        {% if instrumento.activo %}
+                            <span class="badge text-bg-success">Activa</span>
+                        {% else %}
+                            <span class="badge text-bg-secondary">Inactiva</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-secondary">{{ instrumento.descripcion|default:"Sin descripción" }}</p>
+                    <p class="small">{{ instrumento.preguntas.count }} preguntas registradas</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-outline-primary btn-sm" href="{% url 'instrumento_preguntas' instrumento.pk %}">
+                            Gestionar preguntas
+                        </a>
+                        <a class="btn btn-outline-secondary btn-sm" href="{% url 'instrumento_editar' instrumento.pk %}">
+                            Editar prueba
+                        </a>
+                        <form method="post"
+                              class="form-eliminar-prueba"
+                              action="{% url 'instrumento_eliminar' instrumento.pk %}">
+                            {% csrf_token %}
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Eliminar prueba</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-light border">No hay pruebas disponibles.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script nonce="{{ request.csp_nonce }}">
+    document.querySelectorAll('.form-eliminar-prueba').forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            if (!window.confirm('¿Eliminar esta prueba y todas sus preguntas y alternativas?')) {
+                event.preventDefault();
+            }
+        });
+    });
+</script>
+{% endblock %}

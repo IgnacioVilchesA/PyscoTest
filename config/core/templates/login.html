@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Iniciar sesión | PsychoTest{% endblock %}
+
+{% block contenido %}
+
+<div class="container">
+    <div class="row justify-content-center align-items-center"
+         style="min-height: 75vh;">
+
+        <div class="col-md-5 col-lg-4">
+
+            <div class="card border-0 shadow-lg rounded-4">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">PsychoTest</h2>
+                        <p class="text-secondary">
+                            Acceso exclusivo para psicólogos
+                        </p>
+                    </div>
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            Usuario o contraseña incorrectos.
+                        </div>
+                    {% endif %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        {% if next %}
+                            <input type="hidden" name="next" value="{{ next }}">
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Correo o usuario
+                            </label>
+
+                            <input
+                                type="text"
+                                name="username"
+                                class="form-control form-control-lg"
+                                placeholder="Ingrese su correo electrónico o usuario"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Contraseña
+                            </label>
+
+                            <input
+                                type="password"
+                                name="password"
+                                class="form-control form-control-lg"
+                                placeholder="Ingrese su contraseña"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100">
+                            Iniciar sesión
+                        </button>
+
+                    </form>
+
+                    <div class="d-flex justify-content-between mt-3 small">
+                        <a href="{% url 'password_reset' %}">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                        <a href="{% url 'registro' %}">
+                            Crear cuenta
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="text-center text-secondary mt-3 small">
+                PsychoTest © 2026
+            </p>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

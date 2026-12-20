@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block titulo %}Preguntas | PsychoTest{% endblock %}
+{% block contenido %}
+<h1 class="h2 fw-bold mb-1">{{ instrumento.nombre }}</h1>
+<p class="text-secondary mb-4">Agrega cada pregunta junto con al menos dos alternativas y sus puntajes.</p>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Preguntas y alternativas</h2>
+                <ol class="mb-0">
+                    {% for pregunta in preguntas %}
+                        <li class="mb-3">
+                            <div>{{ pregunta.texto }}</div>
+                            <ul class="small text-secondary mb-0">
+                                {% for alternativa in pregunta.alternativas.all %}
+                                    <li>{{ alternativa.texto }} — Puntaje: {{ alternativa.valor }}</li>
+                                {% empty %}
+                                    <li>Sin alternativas</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                    {% empty %}
+                        <li class="text-secondary">Aún no hay preguntas.</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Agregar pregunta</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <h3 class="h6 mt-4">Alternativas</h3>
+                    {{ alternativa_formset.management_form }}
+                    {% if alternativa_formset.non_form_errors %}
+                        <div class="alert alert-danger">{{ alternativa_formset.non_form_errors }}</div>
+                    {% endif %}
+                    <div id="alternativas-container">
+                        {% for alternativa_form in alternativa_formset %}
+                            <div class="border rounded p-3 mb-3 alternativa-form">
+                                {{ alternativa_form.as_p }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <template id="alternativa-empty-form">
+                        <div class="border rounded p-3 mb-3 alternativa-form">
+                            {{ alternativa_formset.empty_form.as_p }}
+                        </div>
+                    </template>
+                    <button class="btn btn-outline-secondary w-100 mb-3" type="button" id="agregar-alternativa">
+                        Agregar alternativa
+                    </button>
+                    <button class="btn btn-primary w-100">Agregar pregunta y alternativas</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script nonce="{{ request.csp_nonce }}">
+    document.getElementById('agregar-alternativa').addEventListener('click', function () {
+        const totalForms = document.getElementById('id_alternativas-TOTAL_FORMS');
+        const index = Number(totalForms.value);
+        const template = document.getElementById('alternativa-empty-form').innerHTML;
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = template.replace(/__prefix__/g, index);
+        document.getElementById('alternativas-container').appendChild(wrapper.firstElementChild);
+        totalForms.value = index + 1;
+    });
+</script>
+{% endblock %}

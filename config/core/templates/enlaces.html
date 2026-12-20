@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Enlaces de acceso | PsychoTest{% endblock %}
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h2 fw-bold mb-1">Enlaces de acceso</h1>
+        <p class="text-secondary mb-0">
+            Asignar evaluaciones y revisar accesos individuales. Portal general del postulante:
+            <code>{% url 'paciente_acceso' %}</code>
+        </p>
+    </div>
+    <a href="{% url 'pacientes' %}" class="btn btn-outline-primary">
+        <i class="bi bi-ui-checks me-1"></i>Asignación múltiple por postulante
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Asignar evaluación individual</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="id_permitir_reaplicacion" name="permitir_reaplicacion">
+                        <label class="form-check-label small" for="id_permitir_reaplicacion">
+                            Permitir nueva aplicación si ya fue asignada
+                        </label>
+                    </div>
+                    <button class="btn btn-primary w-100">Generar asignación</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Postulante</th>
+                            <th>Prueba</th>
+                            <th>Estado</th>
+                            <th>Enlace</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for asignacion in asignaciones %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'paciente_detalle' asignacion.postulante.pk %}" class="text-decoration-none">
+                                    {{ asignacion.postulante.nombre_completo }}
+                                </a>
+                            </td>
+                            <td>{{ asignacion.instrumento.nombre }}</td>
+                            <td><span class="badge text-bg-secondary">{{ asignacion.get_estado_display }}</span></td>
+                            <td><code>/evaluacion/{{ asignacion.token }}/</code></td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-secondary py-4">Sin asignaciones.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

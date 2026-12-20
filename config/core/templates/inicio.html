@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Inicio | PsychoTest{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --pt-ink: #17243a;
+        --pt-muted: #60708d;
+        --pt-primary: #6546c8;
+        --pt-primary-dark: #4d31ad;
+        --pt-lilac: #f3efff;
+    }
+
+    body {
+        background: #f8f9fd;
+    }
+
+    .home-page {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        margin: -1.5rem calc(50% - 50vw) 0;
+        padding: clamp(3.5rem, 8vw, 6.5rem) max(1.5rem, calc((100vw - 1120px) / 2)) clamp(3.5rem, 7vw, 5.5rem);
+        background: radial-gradient(circle at 83% 18%, rgba(184, 155, 255, .42), transparent 19rem), radial-gradient(circle at 7% 94%, rgba(209, 225, 255, .65), transparent 18rem), linear-gradient(135deg, #fff 0%, #faf9ff 50%, #f1edff 100%);
+    }
+
+    .home-page::before,
+    .home-page::after {
+        position: absolute;
+        z-index: -1;
+        border: 1px solid rgba(112, 76, 204, .12);
+        border-radius: 50%;
+        content: "";
+    }
+
+    .home-page::before {
+        width: 34rem;
+        height: 34rem;
+        top: -17rem;
+        right: -10rem;
+    }
+
+    .home-page::after {
+        width: 25rem;
+        height: 25rem;
+        bottom: -16rem;
+        left: -10rem;
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+        align-items: center;
+        gap: clamp(2.5rem, 7vw, 7rem);
+        min-height: 27rem;
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        margin-bottom: 1.25rem;
+        padding: .5rem .8rem;
+        border: 1px solid #e3dafb;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .72);
+        color: var(--pt-primary-dark);
+        font-size: .82rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .eyebrow i {
+        font-size: .95rem;
+    }
+
+    .hero h1 {
+        max-width: 720px;
+        margin: 0;
+        color: var(--pt-ink);
+        font-size: clamp(2.7rem, 5.5vw, 5rem);
+        font-weight: 800;
+        letter-spacing: -.055em;
+        line-height: 1.02;
+    }
+
+    .hero h1 span {
+        color: var(--pt-primary);
+    }
+
+    .hero-copy {
+        max-width: 600px;
+        margin: 1.5rem 0 0;
+        color: var(--pt-muted);
+        font-size: clamp(1rem, 1.4vw, 1.15rem);
+        line-height: 1.7;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .85rem;
+        margin-top: 2rem;
+    }
+
+    .pt-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .65rem;
+        min-height: 3.35rem;
+        padding: .8rem 1.15rem;
+        border: 1px solid transparent;
+        border-radius: .9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .pt-button:hover {
+        transform: translateY(-3px);
+    }
+
+    .pt-button:focus-visible {
+        outline: 3px solid rgba(101, 70, 200, .32);
+        outline-offset: 3px;
+    }
+
+    .pt-button-primary {
+        background: linear-gradient(135deg, #7655dd, var(--pt-primary-dark));
+        box-shadow: 0 12px 24px rgba(83, 54, 176, .24);
+        color: #fff;
+    }
+
+    .pt-button-primary:hover {
+        color: #fff;
+        box-shadow: 0 16px 30px rgba(83, 54, 176, .32);
+    }
+
+    .pt-button-secondary {
+        border-color: #d9cfef;
+        background: rgba(255, 255, 255, .7);
+        color: var(--pt-primary-dark);
+    }
+
+    .pt-button-secondary:hover {
+        border-color: var(--pt-primary);
+        background: #fff;
+        color: var(--pt-primary-dark);
+    }
+
+    .hero-art {
+        display: grid;
+        place-items: center;
+        min-height: 22rem;
+    }
+
+    .home-logo {
+        display: block;
+        width: min(100%, 34rem);
+        height: auto;
+        filter: drop-shadow(0 1.5rem 2rem rgba(58, 38, 133, .2));
+    }
+
+    .home-features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: clamp(3rem, 7vw, 5.5rem);
+    }
+
+    .feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.35rem;
+        border: 1px solid rgba(206, 195, 234, .8);
+        border-radius: 1.1rem;
+        background: rgba(255, 255, 255, .72);
+        box-shadow: 0 10px 25px rgba(30, 36, 79, .045);
+    }
+
+    .feature-icon {
+        display: grid;
+        flex: 0 0 2.7rem;
+        width: 2.7rem;
+        height: 2.7rem;
+        place-items: center;
+        border-radius: .8rem;
+        background: var(--pt-lilac);
+        color: var(--pt-primary);
+        font-size: 1.3rem;
+    }
+
+    .feature h2 {
+        margin: .1rem 0 .28rem;
+        color: var(--pt-ink);
+        font-size: 1rem;
+        font-weight: 750;
+    }
+
+    .feature p {
+        margin: 0;
+        color: var(--pt-muted);
+        font-size: .91rem;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 850px) {
+        .hero {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .hero-copy {
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .hero-actions {
+            justify-content: center;
+        }
+
+        .hero-art {
+            min-height: 18rem;
+            order: -1;
+        }
+
+        .home-logo {
+            width: min(85vw, 26rem);
+        }
+
+        .home-features {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 460px) {
+        .home-page {
+            padding-right: 1.1rem;
+            padding-left: 1.1rem;
+        }
+
+        .pt-button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block contenido %}
+<div class="home-page">
+    <section class="hero" aria-labelledby="home-title">
+        <div>
+            <p class="eyebrow"><i class="bi bi-heart-pulse"></i> Evaluación con propósito</p>
+           
+            <p class="hero-copy">Una plataforma clara y segura para gestionar evaluaciones psicológicas, comprender
+                resultados y acompañar cada proceso de atención.</p>
+            <div class="hero-actions">
+                <a href="{% url 'panel' %}" class="pt-button pt-button-primary"><i class="bi bi-clipboard2-pulse"></i>
+                    Abrir panel del psicólogo <i class="bi bi-arrow-right"></i></a>
+                <a href="{% url 'paciente_acceso' %}" class="pt-button pt-button-secondary"><i
+                        class="bi bi-person-badge"></i> Acceso para postulantes</a>
+            </div>
+        </div>
+        <div class="hero-art">
+            <img class="home-logo" src="{% static 'psycotest.png' %}" alt="Logo de PsychoTest">
+        </div>
+    </section>
+    <section class="home-features" aria-label="Beneficios de PsychoTest">
+        <article class="feature"><span class="feature-icon"><i class="bi bi-shield-check"></i></span>
+            <div>
+                <h2>Seguro y confiable</h2>
+                <p>Información organizada y protegida en cada etapa.</p>
+            </div>
+        </article>
+        <article class="feature"><span class="feature-icon"><i class="bi bi-bar-chart-line"></i></span>
+            <div>
+                <h2>Resultados claros</h2>
+                <p>Evaluaciones fáciles de revisar y comprender.</p>
+            </div>
+        </article>
+        <article class="feature"><span class="feature-icon"><i class="bi bi-people"></i></span>
+            <div>
+                <h2>Atención centrada en las personas</h2>
+                <p>Herramientas pensadas para acompañar mejor.</p>
+            </div>
+        </article>
+    </section>
+</div>
+{% endblock %}

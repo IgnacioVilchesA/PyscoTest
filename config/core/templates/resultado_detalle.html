@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block titulo %}Detalle de Resultado | PsychoTest{% endblock %}
+
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">{{ evaluacion.instrumento.nombre }}</h1>
+        <p class="text-secondary mb-0">
+            Postulante: <strong>{{ evaluacion.postulante.nombre_completo }}</strong> ({{ evaluacion.postulante.rut }})
+        </p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'paciente_detalle' evaluacion.postulante.pk %}" class="btn btn-outline-secondary">
+            Ficha del postulante
+        </a>
+        <a href="{% url 'resultados' %}" class="btn btn-outline-primary">
+            Volver a resultados
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="small text-secondary">Estado</div>
+            <div class="fs-5 fw-bold mt-1">{{ evaluacion.get_estado_display }}</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="small text-secondary">Respondidas</div>
+            <div class="fs-5 fw-bold mt-1">{{ total_respondidas }} / {{ total_preguntas }}</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="small text-secondary">Fecha asignación</div>
+            <div class="fs-6 fw-semibold mt-1">{{ evaluacion.fecha_creacion|date:"d/m/Y H:i" }}</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="small text-secondary">Fecha completada</div>
+            <div class="fs-6 fw-semibold mt-1">{{ evaluacion.fecha_completada|date:"d/m/Y H:i"|default:"—" }}</div>
+        </div></div>
+    </div>
+</div>
+
+{% if evaluacion.resultado_resumen %}
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white py-3">
+        <h2 class="h5 fw-bold mb-0">Corrección e interpretación documentada</h2>
+    </div>
+    <div class="card-body">
+        <div class="d-flex flex-wrap gap-4 mb-3">
+            {% if evaluacion.resultado_resumen.puntaje_total_bruto is not None %}
+                <div>
+                    <span class="text-secondary small d-block">Puntaje total bruto</span>
+                    <strong class="fs-4">{{ evaluacion.resultado_resumen.puntaje_total_bruto }}</strong>
+                    {% if evaluacion.resultado_resumen.rango_total %}
+                        <span class="text-secondary small">({{ evaluacion.resultado_resumen.rango_total }})</span>
+                    {% endif %}
+                </div>
+            {% endif %}
+            {% if evaluacion.resultado_resumen.promedio_global is not None %}
+                <div>
+                    <span class="text-secondary small d-block">Promedio global</span>
+                    <strong class="fs-4">{{ evaluacion.resultado_resumen.promedio_global }}</strong>
+                </div>
+            {% endif %}
+            {% if evaluacion.resultado_resumen.dictamen_global %}
+                <div>
+                    <span class="text-secondary small d-block">Resultado / Dictamen</span>
+                    <strong class="fs-5 text-primary">{{ evaluacion.resultado_resumen.dictamen_global }}</strong>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if evaluacion.resultado_resumen.subescalas %}
+            <div class="table-responsive mb-3">
+                <table class="table table-sm table-bordered align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Dimensión / Subescala</th>
+                            <th>Puntaje</th>
+                            <th>Promedio</th>
+                            <th>Nivel / Dictamen</th>
+                            <th>Observación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for sub in evaluacion.resultado_resumen.subescalas %}
+                        <tr>
+                            <td class="fw-semibold">{{ sub.nombre }}</td>
+                            <td>{{ sub.bruta|default:"—" }}</td>
+                            <td>{{ sub.promedio|default:"—" }}</td>
+                            <td><span class="badge text-bg-light border text-dark">{{ sub.dictamen }}</span></td>
+                            <td class="small">{{ sub.observacion }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+
+        {% if evaluacion.resultado_resumen.nota %}
+            <div class="alert alert-light border small mb-0">
+                <i class="bi bi-info-circle me-1"></i>{{ evaluacion.resultado_resumen.nota }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h2 class="h5 fw-bold mb-0">Respuestas registradas</h2>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 70px;">N°</th>
+                    <th>Pregunta / Ítem</th>
+                    <th>Respuesta seleccionada</th>
+                    <th style="width: 90px;">Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for fila in detalle_preguntas %}
+                <tr>
+                    <td class="fw-semibold">{{ fila.pregunta.orden }}</td>
+                    <td>
+                        {% if fila.pregunta.seccion %}
+                            <div class="small text-secondary">{{ fila.pregunta.seccion }}</div>
+                        {% endif %}
+                        {{ fila.pregunta.texto }}
+                    </td>
+                    <td>
+                        {% if fila.respuesta %}
+                            <span class="fw-semibold text-primary">{{ fila.respuesta.alternativa.texto }}</span>
+                        {% else %}
+                            <span class="text-secondary">Sin responder</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if fila.respuesta %}
+                            {{ fila.respuesta.alternativa.valor }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

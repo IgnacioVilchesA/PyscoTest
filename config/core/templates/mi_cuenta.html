@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Mi cuenta | PsychoTest{% endblock %}
+{% block contenido %}
+<h1 class="h2 fw-bold mb-4">Mi cuenta</h1>
+<div class="row g-4"><div class="col-lg-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Información profesional</h2><form method="post">{% csrf_token %}{{ cuenta_form.as_p }}<button class="btn btn-primary" name="guardar_perfil">Guardar perfil</button></form></div></div></div>
+<div class="col-lg-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Cambiar contraseña</h2><form method="post">{% csrf_token %}{{ password_form.as_p }}<button class="btn btn-outline-primary" name="cambiar_password">Cambiar contraseña</button></form></div></div></div></div>
+{% endblock %}

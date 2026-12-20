@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block titulo %}Prueba | PsychoTest{% endblock %}
+{% block contenido %}
+<div class="row justify-content-center"><div class="col-lg-7"><div class="card border-0 shadow-sm"><div class="card-body p-4"><h1 class="h3 fw-bold mb-4">{% if instrumento %}Editar prueba{% else %}Nueva prueba{% endif %}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Guardar y gestionar preguntas</button></form></div></div></div></div>
+{% endblock %}

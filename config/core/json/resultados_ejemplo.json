@@ -1,0 +1,102 @@
+{
+  "descripcion": "Ejemplos de la estructura almacenada en Evaluacion.resultado_resumen.",
+  "resultados": {
+    "pid-5-bf": {
+      "tipo": "pid-5-bf",
+      "puntaje_total_bruto": 25,
+      "rango_total": "0 a 75",
+      "promedio_global": 1.0,
+      "dictamen_global": "Apto",
+      "nota": "Presenta leve deterioro en el rasgo de la personalidad; funcional para el desempeño laboral.",
+      "subescalas": [
+        {
+          "nombre": "Afecto Negativo",
+          "bruta": 5,
+          "promedio": 1.0,
+          "dictamen": "Apto",
+          "observacion": "Presenta leve deterioro en el rasgo de la personalidad; funcional para el desempeño laboral."
+        },
+        {
+          "nombre": "Desapego",
+          "bruta": 5,
+          "promedio": 1.0,
+          "dictamen": "Apto",
+          "observacion": "Presenta leve deterioro en el rasgo de la personalidad; funcional para el desempeño laboral."
+        },
+        {
+          "nombre": "Antagonismo",
+          "bruta": 5,
+          "promedio": 1.0,
+          "dictamen": "Apto",
+          "observacion": "Presenta leve deterioro en el rasgo de la personalidad; funcional para el desempeño laboral."
+        },
+        {
+          "nombre": "Desinhibición",
+          "bruta": 5,
+          "promedio": 1.0,
+          "dictamen": "Apto",
+          "observacion": "Presenta leve deterioro en el rasgo de la personalidad; funcional para el desempeño laboral."
+        },
+        {
+          "nombre": "Psicoticismo",
+          "bruta": 5,
+          "promedio": 1.0,
+          "dictamen": "Apto",
+          "observacion": "Presenta leve deterioro en el rasgo de la personalidad; funcional para el desempeño laboral."
+        }
+      ]
+    },
+    "bis-11": {
+      "tipo": "bis-11",
+      "puntaje_total_bruto": 60,
+      "rango_total": "30 a 120",
+      "dictamen_global": "Rango normal (30 - 74)",
+      "nota": "Puntuación en rango 30 - 74. Se informa la suma directa.",
+      "subescalas": []
+    },
+    "idare": {
+      "tipo": "idare",
+      "puntaje_total_bruto": null,
+      "dictamen_global": "Estado: Medio (35) | Rasgo: Medio (35)",
+      "nota": "Estado: (A-B)+50; Rasgo: (A-B)+35; punto de corte ansiedad alta: 45.",
+      "subescalas": [
+        {
+          "nombre": "Ansiedad - Estado (Parte 1)",
+          "bruta": 35,
+          "promedio": null,
+          "dictamen": "Medio",
+          "observacion": "Reacción apropiada frente a eventos que pueden ser estresantes."
+        },
+        {
+          "nombre": "Ansiedad - Rasgo (Parte 2)",
+          "bruta": 35,
+          "promedio": null,
+          "dictamen": "Medio",
+          "observacion": "No se evidencia propensión ansiosa como rasgo de personalidad."
+        }
+      ]
+    },
+    "kostick": {
+      "tipo": "kostick",
+      "puntaje_total_bruto": null,
+      "dictamen_global": "Completado (90 pares respondidos)",
+      "nota": "No se calcula puntaje automático; se muestran las elecciones registradas.",
+      "subescalas": [
+        {
+          "nombre": "Elecciones opción (A)",
+          "bruta": 45,
+          "promedio": null,
+          "dictamen": "45 de 90",
+          "observacion": "Conteo informativo de selecciones A."
+        },
+        {
+          "nombre": "Elecciones opción (B)",
+          "bruta": 45,
+          "promedio": null,
+          "dictamen": "45 de 90",
+          "observacion": "Conteo informativo de selecciones B."
+        }
+      ]
+    }
+  }
+}

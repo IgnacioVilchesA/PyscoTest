@@ -1,0 +1,3760 @@
+{
+  "instrumentos": [
+    {
+      "codigo": "bis-11",
+      "nombre": "Escala de Impulsividad de Barratt (BIS-11)",
+      "descripcion": "Evalua comportamiento impulsivo como caracteristica de la personalidad (30 items, autoaplicado).",
+      "instrucciones": "Las personas son diferentes en cuanto a la forma en que se comportan y piensan en distintas situaciones. Ésta es una prueba para medir alguna de las formas en que usted actúa y piensa. No se detenga demasiado tiempo en ninguna de las oraciones. Responda rápida y honestamente.",
+      "tipo_respuesta": "likert_4",
+      "preguntas": [
+        {
+          "orden": 1,
+          "texto": "Planifico mis tareas con cuidado",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 2,
+          "texto": "Hago las cosas sin pensarlas",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 3,
+          "texto": "Casi nunca me tomo las cosas a pecho (no me perturbo con facilidad)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 4,
+          "texto": "Mis pensamientos pueden tener gran velocidad (tengo pensamientos que van muy rápido en mi mente)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 5,
+          "texto": "Planifico mis viajes con antelación",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 6,
+          "texto": "Soy una persona con autocontrol",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 7,
+          "texto": "Me concentro con facilidad (se me hace fácil concentrarme)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 8,
+          "texto": "Ahorro con regularidad",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 9,
+          "texto": "Se me hace difícil estar quieto/a por largos períodos de tiempo",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 10,
+          "texto": "Pienso las cosas cuidadosamente",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 11,
+          "texto": "Planifico para tener un trabajo fijo (me esfuerzo por asegurarme de que tendré dinero para pagar mis gastos)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 12,
+          "texto": "Digo las cosas sin pensarlas",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 13,
+          "texto": "Me gusta pensar sobre problemas complicados (me gusta pensar sobre problemas complejos)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 14,
+          "texto": "Cambio de trabajo frecuentemente (no me quedo en el mismo trabajo por largos períodos de tiempo)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 15,
+          "texto": "Actúo impulsivamente",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 16,
+          "texto": "Me aburro con facilidad tratando de resolver problemas en mi mente (me aburre pensar en algo por demasiado tiempo)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 17,
+          "texto": "Visito al médico y al dentista con regularidad",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 18,
+          "texto": "Hago las cosas en el momento en que se me ocurren",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 19,
+          "texto": "Soy una persona que piensa sin distraerse (puedo enfocar mi mente en una sola cosa por mucho tiempo)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 20,
+          "texto": "Cambio de vivienda a menudo (me mudo con frecuencia o no me gusta vivir en el mismo sitio por mucho tiempo)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 21,
+          "texto": "Compro cosas impulsivamente",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 22,
+          "texto": "Termino lo que empiezo",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 23,
+          "texto": "Camino y me muevo con rapidez",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 24,
+          "texto": "Resuelvo los problemas experimentando (resuelvo los problemas empleando una posible solución y viendo si funciona)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 25,
+          "texto": "Gasto en efectivo o a crédito más de lo que gano (gasto más de lo que gano)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 26,
+          "texto": "Hablo rápido",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 27,
+          "texto": "Tengo pensamientos extraños cuando estoy pensando (a veces tengo pensamientos irrelevantes cuando pienso)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 28,
+          "texto": "Me interesa más el presente que el futuro",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 29,
+          "texto": "Me siento inquieto/a en clases o charlas (me siento inquieto/a si tengo que oír a alguien hablar demasiado tiempo)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 30,
+          "texto": "Planifico el futuro (me interesa más el futuro que el presente)",
+          "seccion": "Cuestionario BIS-11",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "Nunca (1)",
+              1
+            ],
+            [
+              "Casi nunca (2)",
+              2
+            ],
+            [
+              "A veces (3)",
+              3
+            ],
+            [
+              "Siempre (4)",
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "idare",
+      "nombre": "Inventario de Ansiedad Rasgo-Estado (IDARE)",
+      "descripcion": "Evalua dos formas independientes de ansiedad: Ansiedad como estado y Ansiedad como rasgo (40 items, autoaplicado).",
+      "instrucciones": "Este inventario consta de dos partes (40 afirmaciones en total). Siga atentamente las instrucciones indicadas al inicio de cada parte.",
+      "tipo_respuesta": "likert_4_secciones",
+      "preguntas": [
+        {
+          "orden": 1,
+          "texto": "Me siento calmado",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 2,
+          "texto": "Me siento seguro",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 3,
+          "texto": "Estoy tenso",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 4,
+          "texto": "Estoy disgustado",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 5,
+          "texto": "Me siento a gusto",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 6,
+          "texto": "Me siento alterado",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 7,
+          "texto": "Estoy alterado por algún posible contratiempo",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 8,
+          "texto": "Me siento descansado",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 9,
+          "texto": "Me siento ansioso",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 10,
+          "texto": "Me siento cómodo",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 11,
+          "texto": "Me siento con confianza en mí mismo",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 12,
+          "texto": "Me siento nervioso",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 13,
+          "texto": "Estoy agitado",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 14,
+          "texto": "Me siento a punto de explotar",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 15,
+          "texto": "Me siento relajado",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 16,
+          "texto": "Me siento satisfecho",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 17,
+          "texto": "Estoy preocupado",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 18,
+          "texto": "Me siento excitado y aturdido",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 19,
+          "texto": "Me siento alegre",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 20,
+          "texto": "Me siento bien",
+          "seccion": "PARTE 1: Ansiedad como Estado",
+          "instruccion_seccion": "PARTE 1: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente ahora mismo, o sea, en estos momentos. No hay respuestas buenas o malas, no use mucho tiempo en contestar, pero trate de ser sincero y elija las alternativas que mejor describan sus sentimientos.",
+          "opciones": [
+            [
+              "No",
+              1
+            ],
+            [
+              "Un poco",
+              2
+            ],
+            [
+              "Bastante",
+              3
+            ],
+            [
+              "Mucho",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 21,
+          "texto": "Me siento bien",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 22,
+          "texto": "Me canso rápidamente",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 23,
+          "texto": "Siento ganas de llorar",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 24,
+          "texto": "Quisiera ser más feliz",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 25,
+          "texto": "Me pierdo cosas por no poder decidirme rápidamente",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 26,
+          "texto": "Me siento descansado",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 27,
+          "texto": "Soy una persona \"tranquila, serena y sosegada\"",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 28,
+          "texto": "Siento que las dificultades se amontonan al punto de no poder soportarlas",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 29,
+          "texto": "Me preocupo demasiado por cosas sin importancia",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 30,
+          "texto": "Soy feliz",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 31,
+          "texto": "Me inclino a tomar las cosas muy a pecho",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 32,
+          "texto": "Me falta confianza en mí mismo",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 33,
+          "texto": "Me siento seguro",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 34,
+          "texto": "Trato de evitar enfrentar una crisis o dificultad",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 35,
+          "texto": "Me siento melancólico",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 36,
+          "texto": "Estoy satisfecho",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 37,
+          "texto": "Algunas ideas poco importantes pasan por mi mente",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 38,
+          "texto": "Me afectan tanto los desengaños que no me los puedo quitar de la cabeza",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 39,
+          "texto": "Soy una persona estable",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        },
+        {
+          "orden": 40,
+          "texto": "Cuando pienso en los asuntos que tengo entre manos me pongo tenso y alterado",
+          "seccion": "PARTE 2: Ansiedad como Rasgo",
+          "instruccion_seccion": "PARTE 2: Algunas expresiones que las personas usan para describirse aparecen abajo. Lea cada frase y marque con una X la alternativa que indique como se siente generalmente. No hay respuestas buenas o malas, no utilice mucho tiempo en responder, pero describa lo mejor que pueda como se siente generalmente.",
+          "opciones": [
+            [
+              "Nunca",
+              1
+            ],
+            [
+              "Algunas veces",
+              2
+            ],
+            [
+              "Casi siempre",
+              3
+            ],
+            [
+              "Siempre",
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "pid-5-bf",
+      "nombre": "Inventario de Personalidad del DSM-5 - Versión Breve (PID-5-BF)",
+      "descripcion": "Evalua 5 grandes dominios desadaptativos de personalidad en adultos: Afecto negativo, Desapego, Antagonismo, Desinhibicion y Psicoticismo (25 reactivos).",
+      "instrucciones": "Esta es una lista de frases sobre formas de ser, sentir o actuar. Lea cada enunciado con atención y marque con una cruz (X) la alternativa que mejor describa cómo es usted habitualmente: A: Nunca / Totalmente falso (0) | B: Casi nunca / A veces falso (1) | C: A veces / En cierto modo cierto (2) | D: Siempre / Muy cierto (3).",
+      "tipo_respuesta": "likert_4",
+      "preguntas": [
+        {
+          "orden": 1,
+          "texto": "La gente me describiría como imprudente",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 2,
+          "texto": "Creo que actúo totalmente por impulso",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 3,
+          "texto": "Aunque sé que no está bien, no puedo dejar de tomar decisiones impulsivas",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 4,
+          "texto": "A menudo pienso que nada de lo que hago importa en realidad",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 5,
+          "texto": "Otros me consideran irresponsable",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 6,
+          "texto": "No se me da bien planificar con antelación",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 7,
+          "texto": "Mis ideas suelen carecer de sentido para los demás",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 8,
+          "texto": "Me preocupo por casi todo",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 9,
+          "texto": "Me emociono fácilmente, a menudo por motivos nimios",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 10,
+          "texto": "Temo estar solo en la vida más que cualquier otra cosa",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 11,
+          "texto": "Me empeño en hacer las cosas de una sola forma, aunque esté claro que así no funciona",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 12,
+          "texto": "He visto cosas que en realidad no estaban allí",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 13,
+          "texto": "Me mantengo alejado de las relaciones románticas",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 14,
+          "texto": "No me interesa hacer amigos",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 15,
+          "texto": "Me irritan fácilmente toda suerte de cosas",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 16,
+          "texto": "No me gusta intimar mucho con las personas",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 17,
+          "texto": "Me importa poco herir los sentimientos de los demás",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 18,
+          "texto": "Rara vez me entusiasmo con algo",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 19,
+          "texto": "Ansío que me presten atención",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 20,
+          "texto": "A menudo tengo que tratar con personas menos importantes que yo",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 21,
+          "texto": "A menudo pienso cosas que tienen sentido para mí pero que otras personas dicen que son raras",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 22,
+          "texto": "Utilizo a las personas para lograr lo que quiero",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 23,
+          "texto": "A menudo estoy «concentrado» y luego, cuando vuelvo en mí, veo que ha pasado mucho tiempo",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 24,
+          "texto": "Las cosas que me rodean me suelen parecer irreales o más reales de lo normal",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        },
+        {
+          "orden": 25,
+          "texto": "Me resulta fácil aprovecharme de los demás",
+          "seccion": "Cuestionario PID-5-BF",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "A (0) - Nunca / Totalmente falso",
+              0
+            ],
+            [
+              "B (1) - Casi nunca / A veces falso",
+              1
+            ],
+            [
+              "C (2) - A veces / En cierto modo cierto",
+              2
+            ],
+            [
+              "D (3) - Siempre / Muy cierto",
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "kostick",
+      "nombre": "Inventario de Preferencias y Percepciones de Kostick (PAPI)",
+      "descripcion": "Inventario de eleccion forzada de 90 pares de afirmaciones sobre preferencias y percepciones laborales.",
+      "instrucciones": "Hay 90 pares de frases, donde usted debe escoger de cada par aquella frase que sea más afín con su forma de ser o de pensar. A veces tendrá la impresión de que ninguna refleja esa afinidad, o por el contrario, que ambas lo hacen; en todo caso debe optar siempre por una de las dos. Asegúrese que elige una respuesta de cada par. NO PUEDE DEJAR ELECCIONES SIN RESPONDER. CONTESTE RAPIDAMENTE Y CON SINCERIDAD.",
+      "tipo_respuesta": "eleccion_forzada_ab",
+      "preguntas": [
+        {
+          "orden": 1,
+          "texto": "Par 1: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me esfuerzo y trabajo con empeño",
+              1
+            ],
+            [
+              "(B) Trato de variar la ejecución de mi trabajo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 2,
+          "texto": "Par 2: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Normalmente estoy dispuesto para trabajar y con muchos planes",
+              1
+            ],
+            [
+              "(B) Me agrada ver mi trabajo concluido",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 3,
+          "texto": "Par 3: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada ayudar a otros a solucionar problemas",
+              1
+            ],
+            [
+              "(B) Deseo hacer trabajos que me desafíen",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 4,
+          "texto": "Par 4: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Aunque no me pregunten me agrada hablar de mi trabajo",
+              1
+            ],
+            [
+              "(B) Me agrada indicar a los otros cómo hacer las cosas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 5,
+          "texto": "Par 5: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me adapto al grupo en que me encuentro",
+              1
+            ],
+            [
+              "(B) Me agrada ser notado por las personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 6,
+          "texto": "Par 6: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me preocupa la idea de no ser del agrado de alguien",
+              1
+            ],
+            [
+              "(B) Me agrada formar parte de grupos",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 7,
+          "texto": "Par 7: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Normalmente estoy de buen humor",
+              1
+            ],
+            [
+              "(B) Trato de ser del agrado de otras personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 8,
+          "texto": "Par 8: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada decirle a las personas cuando están equivocadas",
+              1
+            ],
+            [
+              "(B) Los disgustos no interfieren en mi desempeño",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 9,
+          "texto": "Par 9: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Acostumbro a estar callado ante un superior",
+              1
+            ],
+            [
+              "(B) Acostumbro a decirles a las personas cuando ellas me incomodan",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 10,
+          "texto": "Par 10: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada seguir las normas de trabajo",
+              1
+            ],
+            [
+              "(B) Me gusta agradar a las personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 11,
+          "texto": "Par 11: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada esforzarme en el trabajo",
+              1
+            ],
+            [
+              "(B) Me agrada ver mi trabajo organizado",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 12,
+          "texto": "Par 12: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Logro que las personas ejecuten trabajos",
+              1
+            ],
+            [
+              "(B) Me agrada que los trabajos exijan cambios",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 13,
+          "texto": "Par 13: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Es grato para mí aconsejar a las personas",
+              1
+            ],
+            [
+              "(B) Me agrada concluir lo que comienzo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 14,
+          "texto": "Par 14: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada ser el centro de las atenciones",
+              1
+            ],
+            [
+              "(B) Me agrada ser mejor que los otros",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 15,
+          "texto": "Par 15: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada formar parte de un grupo",
+              1
+            ],
+            [
+              "(B) Me agrada enseñar a los otros lo que deben hacer",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 16,
+          "texto": "Par 16: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada tener muchos amigos",
+              1
+            ],
+            [
+              "(B) Me agrada ser admirado y respetado",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 17,
+          "texto": "Par 17: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Siempre soy una persona agradable",
+              1
+            ],
+            [
+              "(B) Me agrada trabajar en equipo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 18,
+          "texto": "Par 18: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada llamar la atención a quien se equivoca",
+              1
+            ],
+            [
+              "(B) Me agrada recibir la atención de mis amigos",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 19,
+          "texto": "Par 19: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada escuchar la opinión de mis colegas",
+              1
+            ],
+            [
+              "(B) Poseo un humor constante",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 20,
+          "texto": "Par 20: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada que me digan exactamente qué debo hacer",
+              1
+            ],
+            [
+              "(B) Me agrada discutir cuando tengo la razón",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 21,
+          "texto": "Par 21: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me esfuerzo al realizar un trabajo",
+              1
+            ],
+            [
+              "(B) Generalmente trabajo con alma y precisión",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 22,
+          "texto": "Par 22: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Hago que los otros trabajen con rapidez",
+              1
+            ],
+            [
+              "(B) Me agrada trabajar con personas organizadas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 23,
+          "texto": "Par 23: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Tomo decisiones fácil y rápidamente",
+              1
+            ],
+            [
+              "(B) Deseo tener siempre nuevas amistades",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 24,
+          "texto": "Par 24: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada se el centro de las atenciones",
+              1
+            ],
+            [
+              "(B) Me agrada hacer una cosa cada vez",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 25,
+          "texto": "Par 25: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada formar parte de un grupo",
+              1
+            ],
+            [
+              "(B) Tomo en serio las cosas que hago",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 26,
+          "texto": "Par 26: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada tener amigos íntimos",
+              1
+            ],
+            [
+              "(B) Me agrada aconsejar a las personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 27,
+          "texto": "Par 27: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Generalmente soy agradable",
+              1
+            ],
+            [
+              "(B) Soy divertido y lleno de vida",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 28,
+          "texto": "Par 28: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Devuelvo “los golpes” que recibo",
+              1
+            ],
+            [
+              "(B) Me agrada escuchar la opinión del grupo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 29,
+          "texto": "Par 29: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Deseo que mi jefe me oriente",
+              1
+            ],
+            [
+              "(B) Me incomoda la indiferencia de las personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 30,
+          "texto": "Par 30: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada recibir instrucciones detalladas",
+              1
+            ],
+            [
+              "(B) No soy temperamental",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 31,
+          "texto": "Par 31: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agradan los trabajos difíciles",
+              1
+            ],
+            [
+              "(B) Me agrada desarrollar ideas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 32,
+          "texto": "Par 32: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada tomar la iniciativa en mi trabajo",
+              1
+            ],
+            [
+              "(B) Me agrada ser minucioso en mi trabajo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 33,
+          "texto": "Par 33: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada tomar decisiones con prisa",
+              1
+            ],
+            [
+              "(B) Conservo mis cosas limpias y ordenadas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 34,
+          "texto": "Par 34: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Generalmente trabajo con rapidez",
+              1
+            ],
+            [
+              "(B) Me agrada conocer nuevos trabajos",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 35,
+          "texto": "Par 35: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada formar parte de nuevos grupos",
+              1
+            ],
+            [
+              "(B) Siempre termino lo que comienzo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 36,
+          "texto": "Par 36: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada tener amigos íntimos",
+              1
+            ],
+            [
+              "(B) Me agrada ser mejor que los otros",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 37,
+          "texto": "Par 37: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Poseo un humor constante",
+              1
+            ],
+            [
+              "(B) Es un placer orientar a los colegas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 38,
+          "texto": "Par 38: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada decir lo que siento",
+              1
+            ],
+            [
+              "(B) Me agrada ser notado",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 39,
+          "texto": "Par 39: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada respetar a las autoridades",
+              1
+            ],
+            [
+              "(B) Me agradan los trabajos en equipo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 40,
+          "texto": "Par 40: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada ser supervisado",
+              1
+            ],
+            [
+              "(B) Me agrada hacer amigos",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 41,
+          "texto": "Par 41: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me esfuerzo y hago lo mejor que puedo",
+              1
+            ],
+            [
+              "(B) Soy una persona de fácil reracionamiento",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 42,
+          "texto": "Par 42: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Considero que soy un buen líder",
+              1
+            ],
+            [
+              "(B) Pienso y planifico mucho",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 43,
+          "texto": "Par 43: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Tomo decisiones con rapidez",
+              1
+            ],
+            [
+              "(B) Me agradan trabajos con pormenores",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 44,
+          "texto": "Par 44: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Generalmente escribo deprisa",
+              1
+            ],
+            [
+              "(B) Siempre encuentro lo que busco",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 45,
+          "texto": "Par 45: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Siempre estoy dispuesto",
+              1
+            ],
+            [
+              "(B) Me agrada experimentar cosas nuevas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 46,
+          "texto": "Par 46: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me siento bien con un amigo",
+              1
+            ],
+            [
+              "(B) Me agrada ver concluido un trabajo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 47,
+          "texto": "Par 47: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Soy siempre agradable",
+              1
+            ],
+            [
+              "(B) Deseo ser bien considerado",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 48,
+          "texto": "Par 48: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada defender mis ideas",
+              1
+            ],
+            [
+              "(B) Me agrada supervisar",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 49,
+          "texto": "Par 49: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Evito cambiar mis actitudes frente a supervisores",
+              1
+            ],
+            [
+              "(B) Generalmente soy notado por las personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 50,
+          "texto": "Par 50: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada seguir los reglamentos",
+              1
+            ],
+            [
+              "(B) Me agrada estar con personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 51,
+          "texto": "Par 51: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Trabajo con empeño",
+              1
+            ],
+            [
+              "(B) Me agrada practicar deportes",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 52,
+          "texto": "Par 52: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Las personas hacen lo que pido",
+              1
+            ],
+            [
+              "(B) A las personas les agrada mi compañía",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 53,
+          "texto": "Par 53: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Normalmente pienso y me decido pronto",
+              1
+            ],
+            [
+              "(B) Elaboro cuidadosamente mis ideas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 54,
+          "texto": "Par 54: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada terminar luego lo que comienzo",
+              1
+            ],
+            [
+              "(B) Me agradan los trabajos que exigen precisión",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 55,
+          "texto": "Par 55: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me grada que me juzguen incansable",
+              1
+            ],
+            [
+              "(B) Me agrada trabajar en un ambiente organizado",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 56,
+          "texto": "Par 56: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Dificulto decir no",
+              1
+            ],
+            [
+              "(B) No me agrada la rutina",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 57,
+          "texto": "Par 57: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Difícilmente me irrito",
+              1
+            ],
+            [
+              "(B) Siempre concluyo lo que comienzo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 58,
+          "texto": "Par 58: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Defiendo mis ideas",
+              1
+            ],
+            [
+              "(B) Deseo producir",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 59,
+          "texto": "Par 59: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me adapto a las personas",
+              1
+            ],
+            [
+              "(B) Me agrada dirigir personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 60,
+          "texto": "Par 60: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada que programen mi trabajo",
+              1
+            ],
+            [
+              "(B) Soy solícito y cooperador",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 61,
+          "texto": "Par 61: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada esforzarme en el trabajo",
+              1
+            ],
+            [
+              "(B) Me agradan los trabajos rápidos",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 62,
+          "texto": "Par 62: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada coordinar trabajos",
+              1
+            ],
+            [
+              "(B) Me agrada practicar y asistir a juegos",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 63,
+          "texto": "Par 63: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Pienso y decido luego",
+              1
+            ],
+            [
+              "(B) Me siento a gusto con extraños",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 64,
+          "texto": "Par 64: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Trabajo rápido",
+              1
+            ],
+            [
+              "(B) Planifico con antecedencia",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 65,
+          "texto": "Par 65: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada ser dinámico",
+              1
+            ],
+            [
+              "(B) Me agrada ser persistente",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 66,
+          "texto": "Par 66: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada tratar con público",
+              1
+            ],
+            [
+              "(B) Me agrada ser organizado",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 67,
+          "texto": "Par 67: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Pienso cuidadosa y lentamente",
+              1
+            ],
+            [
+              "(B) Siempre cambio lo que juzgo necesario",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 68,
+          "texto": "Par 68: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada decir lo que siento",
+              1
+            ],
+            [
+              "(B) Generalmente termino lo que comienzo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 69,
+          "texto": "Par 69: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me gusta agradar a mi jefe",
+              1
+            ],
+            [
+              "(B) Me agradan los trabajos difíciles",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 70,
+          "texto": "Par 70: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Respeto las normas y reglamentos",
+              1
+            ],
+            [
+              "(B) Me agrada influenciar en las personas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 71,
+          "texto": "Par 71: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Persigo lo que quiero",
+              1
+            ],
+            [
+              "(B) Me disgusto fácilmente",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 72,
+          "texto": "Par 72: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada tomar iniciativas",
+              1
+            ],
+            [
+              "(B) Generalmente como apurado",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 73,
+          "texto": "Par 73: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada correr riesgos",
+              1
+            ],
+            [
+              "(B) Me agradan los ejercicios",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 74,
+          "texto": "Par 74: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Difícilmente me detengo",
+              1
+            ],
+            [
+              "(B) Soy solícito y cooperador",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 75,
+          "texto": "Par 75: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada practicar deportes",
+              1
+            ],
+            [
+              "(B) Me agrada prevenir situaciones",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 76,
+          "texto": "Par 76: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada animar el ambiente",
+              1
+            ],
+            [
+              "(B) Me agrada ser meticuloso",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 77,
+          "texto": "Par 77: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Prevengo los imprevistos",
+              1
+            ],
+            [
+              "(B) Organizo mi trabajo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 78,
+          "texto": "Par 78: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada observar detalles",
+              1
+            ],
+            [
+              "(B) Me agradan las tareas nuevas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 79,
+          "texto": "Par 79: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Evito ser diferente",
+              1
+            ],
+            [
+              "(B) Concluyo lo que comienzo",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 80,
+          "texto": "Par 80: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Deseo recibir instrucciones",
+              1
+            ],
+            [
+              "(B) Deseo ser el mejor",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 81,
+          "texto": "Par 81: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Trabajo con empeño",
+              1
+            ],
+            [
+              "(B) Me agrada liderar",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 82,
+          "texto": "Par 82: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Soy sociable",
+              1
+            ],
+            [
+              "(B) Corro riesgos",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 83,
+          "texto": "Par 83: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me decido fácilmente",
+              1
+            ],
+            [
+              "(B) Hablo rápido",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 84,
+          "texto": "Par 84: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Trabajo rápido",
+              1
+            ],
+            [
+              "(B) Me agradan los deportes",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 85,
+          "texto": "Par 85: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Soy dinámico",
+              1
+            ],
+            [
+              "(B) Me agradan las fiestas",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 86,
+          "texto": "Par 86: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada ayudar",
+              1
+            ],
+            [
+              "(B) Pienso mucho",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 87,
+          "texto": "Par 87: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agrada planificar",
+              1
+            ],
+            [
+              "(B) Soy detallista",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 88,
+          "texto": "Par 88: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Me agradan los pormenores",
+              1
+            ],
+            [
+              "(B) Soy organizado",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 89,
+          "texto": "Par 89: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Pongo todo en su lugar",
+              1
+            ],
+            [
+              "(B) Soy rápido para cambiar",
+              2
+            ]
+          ]
+        },
+        {
+          "orden": 90,
+          "texto": "Par 90: Seleccione la afirmación que mejor lo describe",
+          "seccion": "Pares de Elección Forzada",
+          "instruccion_seccion": "",
+          "opciones": [
+            [
+              "(A) Respeto las normas",
+              1
+            ],
+            [
+              "(B) Termino el trabajo",
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
