@@ -1,4 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "python config/manage.py collectstatic --noinput --ignore \"*.pptx\""
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }

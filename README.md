@@ -37,7 +37,7 @@ El proyecto incluye medidas de endurecimiento listas para desarrollo y producci�
 
 ## Despliegue en Vercel
 
-El proyecto ya está preparado para Vercel con [vercel.json](vercel.json), [api/index.py](api/index.py), `WhiteNoise` para archivos estáticos y `PyMySQL` como driver compatible con TiDB Cloud (sin dependencias C).
+El proyecto ya está preparado para Vercel con [vercel.json](vercel.json), [api/index.py](api/index.py), `WhiteNoise` para archivos estáticos y `PyMySQL` como driver compatible con TiDB Cloud (sin dependencias C). La recolección de estáticos se ejecuta desde el hook de `pyproject.toml`, después de instalar las dependencias.
 
 > **Importante**: Vercel no persiste archivos locales (`db.sqlite3`). Necesitas una base de datos externa como **TiDB Cloud**.
 
