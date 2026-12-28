@@ -5,6 +5,11 @@ from django.conf import settings
 from django.db import migrations, models
 
 
+def poblar_resultado_resumen(apps, schema_editor):
+    Evaluacion = apps.get_model('core', 'Evaluacion')
+    Evaluacion.objects.filter(resultado_resumen__isnull=True).update(resultado_resumen={})
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -29,6 +34,12 @@ class Migration(migrations.Migration):
             field=models.FloatField(blank=True, null=True),
         ),
         migrations.AddField(
+            model_name='evaluacion',
+            name='resultado_resumen',
+            field=models.JSONField(blank=True, null=True),
+        ),
+        migrations.RunPython(poblar_resultado_resumen, migrations.RunPython.noop),
+        migrations.AlterField(
             model_name='evaluacion',
             name='resultado_resumen',
             field=models.JSONField(blank=True, default=dict),
