@@ -20,6 +20,7 @@
 
 <body class="bg-light">
 
+    {% if request.resolver_match.url_name != 'evaluacion_realizar' %}
     <nav class="navbar navbar-expand-lg navbar-dark"
          style="background-color: #17243A;">
 
@@ -45,16 +46,30 @@
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'paciente_acceso' %}">
-                            Acceso postulantes
-                        </a>
-                    </li>
-
                     {% if user.is_authenticated %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'panel' %}">
-                                Panel Psicólogo
+                            <a class="nav-link{% if request.resolver_match.url_name == 'panel' %} active{% endif %}" href="{% url 'panel' %}">
+                                Panel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link{% if request.resolver_match.url_name in 'pacientes paciente_nuevo paciente_detalle paciente_editar' %} active{% endif %}" href="{% url 'pacientes' %}">
+                                Postulantes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link{% if request.resolver_match.url_name in 'evaluaciones instrumento_nuevo instrumento_editar instrumento_preguntas' %} active{% endif %}" href="{% url 'evaluaciones' %}">
+                                Evaluaciones
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link{% if request.resolver_match.url_name in 'resultados resultado_detalle' %} active{% endif %}" href="{% url 'resultados' %}">
+                                Resultados
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link{% if request.resolver_match.url_name == 'mi_cuenta' %} active{% endif %}" href="{% url 'mi_cuenta' %}">
+                                Mi cuenta
                             </a>
                         </li>
                         <li class="nav-item">
@@ -78,6 +93,7 @@
             </div>
         </div>
     </nav>
+    {% endif %}
 
     <main class="container py-4">
 
@@ -97,11 +113,13 @@
 
     </main>
 
+    {% if request.resolver_match.url_name != 'evaluacion_realizar' %}
     <footer class="text-center text-secondary py-4">
         <p class="mb-0">
             © 2026 PsychoTest - Plataforma de Evaluaciones
         </p>
     </footer>
+    {% endif %}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
             crossorigin="anonymous"

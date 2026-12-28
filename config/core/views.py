@@ -2,20 +2,21 @@ from functools import wraps
 import logging
 from urllib.parse import quote
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.hashers import check_password, make_password
+from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models.deletion import ProtectedError
 from django.db.models import Count, Max, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
 from .forms import (
     AccesoPacienteForm,
@@ -26,22 +27,42 @@ from .forms import (
     InstrumentoForm,
     PostulanteForm,
     PreguntaForm,
+    ReenviarCodigoForm,
     RegistroForm,
+    StyledPasswordChangeForm,
+    VerificarCorreoForm,
 )
-from .models import Alternativa, Evaluacion, Instrumento, Postulante, Pregunta, Respuesta
+from .models import (
+    Alternativa,
+    Evaluacion,
+    Instrumento,
+    PerfilPsicologo,
+    Postulante,
+    Pregunta,
+    Respuesta,
+)
 from .scoring import calcular_resultado_evaluacion
 from .security import (
+    enmascarar_identificador,
     esta_bloqueado,
+    generar_token_formulario,
     limpiar_intentos,
     obtener_bloqueo_segundos,
     obtener_ip_cliente,
     registrar_intento_fallido,
 )
 from .utils import normalizar_nombre, normalizar_rut
+from .verification import (
+    emitir_codigo_verificacion,
+    enviar_correo_verificacion,
+    excede_limite_reenvios_db,
+    verificar_codigo_usuario,
+)
 
 logger = logging.getLogger('core.security')
 
 PACIENTE_SESSION_KEY = 'paciente_autenticado_id'
+VERIFICACION_EMAIL_SESSION_KEY = 'verificacion_correo_pendiente'
 MAX_INTENTOS_PACIENTE = 5
 SEGUNDOS_BLOQUEO_PACIENTE = 300
 MAX_INTENTOS_LOGIN = 5
@@ -63,6 +84,13 @@ def _evaluaciones_permitidas(user):
     return Evaluacion.objects.filter(
         Q(postulante__creado_por=user) | Q(asignado_por=user)
     ).distinct()
+
+
+def _con_progreso(qs):
+    return qs.annotate(
+        total_preguntas_count=Count('instrumento__preguntas', distinct=True),
+        respondidas_count=Count('respuestas', distinct=True),
+    )
 
 
 def _url_redireccion_segura(request, url: str) -> str | None:
@@ -105,11 +133,27 @@ class PsicologoLoginView(LoginView):
 
     def form_valid(self, form):
         ip = obtener_ip_cliente(self.request)
+        user = form.get_user()
+        perfil = PerfilPsicologo.objects.filter(usuario=user).first()
+        if perfil is not None and not perfil.correo_verificado:
+            logger.warning(
+                'Login rechazado por correo no verificado user_id=%s ip=%s',
+                user.pk,
+                ip,
+            )
+            self.request.session[VERIFICACION_EMAIL_SESSION_KEY] = perfil.email
+            messages.error(
+                self.request,
+                'Debes verificar tu correo electrónico antes de iniciar sesión.',
+            )
+            return redirect('verificar_correo')
+
         usuario = (self.request.POST.get('username') or '').strip().lower()
         limpiar_intentos('login_ip', ip)
         if usuario:
             limpiar_intentos('login_user', ip, usuario)
-        logger.info('Inicio de sesión exitoso de psicólogo user_id=%s ip=%s', form.get_user().pk, ip)
+        self.request.session.pop(PACIENTE_SESSION_KEY, None)
+        logger.info('Inicio de sesión exitoso de psicólogo user_id=%s ip=%s', user.pk, ip)
         return super().form_valid(form)
 
     def form_invalid(self, form):
@@ -234,17 +278,10 @@ def paciente_editar(request, pk=None):
             if es_nuevo and not paciente_guardado.creado_por:
                 paciente_guardado.creado_por = request.user
             paciente_guardado.save()
-            if es_nuevo or not paciente_guardado.tiene_codigo_acceso():
-                codigo_plano = paciente_guardado.generar_codigo_acceso()
-                request.session[f'codigo_recien_generado_{paciente_guardado.pk}'] = codigo_plano
-                logger.info(
-                    'Código de acceso generado para postulante_id=%s por user_id=%s',
-                    paciente_guardado.pk,
-                    request.user.pk,
-                )
+            if es_nuevo:
                 messages.success(
                     request,
-                    'Postulante guardado y código de acceso individual generado.',
+                    'Postulante guardado. Asigne una evaluación para compartir su enlace.',
                 )
             else:
                 messages.success(request, 'Datos del postulante actualizados correctamente.')
@@ -258,13 +295,18 @@ def paciente_editar(request, pk=None):
 def paciente_detalle(request, pk):
     paciente = get_object_or_404(_pacientes_permitidos(request.user), pk=pk)
     _actualizar_vencidas(postulante=paciente)
+    request.session.pop(f'codigo_recien_generado_{paciente.pk}', None)
 
-    codigo_visible = request.session.pop(f'codigo_recien_generado_{paciente.pk}', None)
-    asignaciones = paciente.evaluaciones.select_related('instrumento').order_by('-fecha_creacion')
+    asignaciones = list(
+        _con_progreso(paciente.evaluaciones.select_related('instrumento')).order_by('-fecha_creacion')
+    )
 
     estados_por_instrumento = {}
     for ev in asignaciones:
         estados_por_instrumento.setdefault(ev.instrumento_id, []).append(ev.get_estado_display())
+        ev.enlace_compartir = request.build_absolute_uri(
+            reverse('evaluacion_por_token', kwargs={'token': ev.token})
+        )
 
     if request.method == 'POST':
         form = AsignarEvaluacionesForm(request.POST)
@@ -307,13 +349,22 @@ def paciente_detalle(request, pk):
     else:
         form = AsignarEvaluacionesForm()
 
-    instrumentos_info = []
-    for inst in Instrumento.objects.filter(activo=True).order_by('nombre'):
-        instrumentos_info.append({
+    instrumentos_qs = (
+        Instrumento.objects.filter(activo=True)
+        .annotate(preguntas_count=Count('preguntas'))
+        .order_by('nombre')
+    )
+    instrumentos_info = [
+        {
             'instrumento': inst,
-            'preguntas_count': inst.preguntas.count(),
+            'preguntas_count': inst.preguntas_count,
             'estados_previos': estados_por_instrumento.get(inst.id, []),
-        })
+        }
+        for inst in instrumentos_qs
+    ]
+    instrumentos_seleccionados = (
+        form.data.getlist('instrumentos') if form.is_bound else []
+    )
 
     return render(
         request,
@@ -323,8 +374,7 @@ def paciente_detalle(request, pk):
             'form': form,
             'asignaciones': asignaciones,
             'instrumentos_info': instrumentos_info,
-            'codigo_visible': codigo_visible,
-            'portal_url': request.build_absolute_uri(reverse('paciente_acceso')),
+            'instrumentos_seleccionados': instrumentos_seleccionados,
         },
     )
 
@@ -350,7 +400,7 @@ def paciente_regenerar_codigo(request, pk):
 @login_required
 def evaluaciones(request):
     _actualizar_vencidas()
-    instrumentos = Instrumento.objects.prefetch_related('preguntas').order_by('nombre')
+    instrumentos = Instrumento.objects.annotate(preguntas_count=Count('preguntas')).order_by('nombre')
     asignaciones = _evaluaciones_permitidas(request.user).select_related(
         'postulante', 'instrumento'
     ).order_by('-fecha_creacion')
@@ -432,6 +482,8 @@ def instrumento_preguntas(request, pk):
                             alternativa_form.instance.orden = siguiente_orden
                             siguiente_orden += 1
                     alternativa_formset.save()
+                    instrumento.cantidad_preguntas = instrumento.preguntas.count()
+                    instrumento.save(update_fields=['cantidad_preguntas'])
                 messages.success(request, 'Pregunta y alternativas agregadas.')
                 return redirect('instrumento_preguntas', pk=pk)
     else:
@@ -459,6 +511,10 @@ def enlaces(request):
     asignaciones = _evaluaciones_permitidas(request.user).select_related(
         'postulante', 'instrumento'
     ).order_by('-fecha_creacion')
+    for asignacion in asignaciones:
+        asignacion.enlace_compartir = request.build_absolute_uri(
+            reverse('evaluacion_por_token', kwargs={'token': asignacion.token})
+        )
     if request.method == 'POST':
         form = EvaluacionForm(request.POST, user=request.user)
         if form.is_valid():
@@ -496,8 +552,8 @@ def resultados(request):
     _actualizar_vencidas()
     estado_filtro = (request.GET.get('estado') or '').strip()
     estados_validos = {val for val, _ in Evaluacion.ESTADOS}
-    evaluaciones_qs = _evaluaciones_permitidas(request.user).select_related(
-        'postulante', 'instrumento'
+    evaluaciones_qs = _con_progreso(
+        _evaluaciones_permitidas(request.user).select_related('postulante', 'instrumento')
     ).order_by('-fecha_creacion')
     if estado_filtro in estados_validos:
         evaluaciones_qs = evaluaciones_qs.filter(estado=estado_filtro)
@@ -548,7 +604,7 @@ def resultado_detalle(request, pk):
 @login_required
 def mi_cuenta(request):
     cuenta_form = CuentaForm(instance=request.user)
-    password_form = PasswordChangeForm(request.user)
+    password_form = StyledPasswordChangeForm(request.user)
     if request.method == 'POST':
         if 'guardar_perfil' in request.POST:
             cuenta_form = CuentaForm(request.POST, instance=request.user)
@@ -557,7 +613,7 @@ def mi_cuenta(request):
                 messages.success(request, 'Información actualizada.')
                 return redirect('mi_cuenta')
         elif 'cambiar_password' in request.POST:
-            password_form = PasswordChangeForm(request.user, request.POST)
+            password_form = StyledPasswordChangeForm(request.user, request.POST)
             if password_form.is_valid():
                 password_form.save()
                 update_session_auth_hash(request, request.user)
@@ -580,38 +636,373 @@ def cerrar_sesion(request):
     return redirect('login')
 
 
+@require_http_methods(['GET', 'POST'])
 def registro(request):
     if request.user.is_authenticated:
         return redirect('panel')
 
     ip = obtener_ip_cliente(request)
+    max_fallos = getattr(settings, 'REGISTRATION_MAX_FAILED_ATTEMPTS', MAX_INTENTOS_REGISTRO)
+    ventana_fallos = getattr(settings, 'REGISTRATION_RATE_WINDOW_SECONDS', VENTANA_REGISTRO_SEGUNDOS)
+    max_cuotas = getattr(settings, 'REGISTRATION_MAX_ACCOUNTS_PER_IP', 5)
+    ventana_cuotas = getattr(settings, 'REGISTRATION_QUOTA_WINDOW_SECONDS', 3600)
+    minutos_exp = getattr(settings, 'EMAIL_VERIFICATION_EXPIRY_MINUTES', 10)
+    cooldown_reenvio = getattr(settings, 'EMAIL_VERIFICATION_RESEND_COOLDOWN_SECONDS', 60)
+
+    def _respuesta_bloqueo(segundos: int, motivo: str):
+        minutos = max(1, (segundos + 59) // 60)
+        logger.warning('Registro bloqueado motivo=%s ip=%s retry_after=%s', motivo, ip, segundos)
+        messages.error(
+            request,
+            f'Demasiados intentos de registro. Intente nuevamente en {minutos} minuto(s).',
+        )
+        form_bloqueado = RegistroForm(initial={'form_token': generar_token_formulario()})
+        resp = render(request, 'registro.html', {'form': form_bloqueado}, status=429)
+        resp['Retry-After'] = str(segundos)
+        return resp
+
+    mensaje_neutro = (
+        'Si los datos son válidos y corresponden a una cuenta nueva, enviamos un código '
+        f'de verificación de 6 dígitos a tu correo electrónico (válido por {minutos_exp} minutos).'
+    )
+
     if request.method == 'POST':
-        if esta_bloqueado('registro_ip', ip):
-            logger.warning('Registro bloqueado por exceso de intentos ip=%s', ip)
-            messages.error(
-                request,
-                'Demasiados intentos de registro. Intente nuevamente más tarde.',
+        email_raw = (request.POST.get('email') or '').strip().lower()
+        email_hash = enmascarar_identificador(email_raw)
+
+        bloqueado_fallos = esta_bloqueado('registro_ip', ip)
+        bloqueado_cuota = esta_bloqueado('registro_ok_ip', ip)
+        bloqueado_email = bool(email_raw) and esta_bloqueado('registro_email', email_raw)
+        if bloqueado_fallos or bloqueado_cuota or bloqueado_email:
+            restante = max(
+                obtener_bloqueo_segundos('registro_ip', ip),
+                obtener_bloqueo_segundos('registro_ok_ip', ip),
+                obtener_bloqueo_segundos('registro_email', email_raw) if email_raw else 0,
             )
-            return render(request, 'registro.html', {'form': RegistroForm()}, status=429)
+            motivo = (
+                'quota_ip' if bloqueado_cuota
+                else ('rate_limit_email' if bloqueado_email else 'rate_limit_ip')
+            )
+            return _respuesta_bloqueo(restante, motivo)
 
         form = RegistroForm(request.POST)
         if form.is_valid():
-            user = form.save()
+            email_norm = form.cleaned_data['email']
+            rut_norm = normalizar_rut(form.cleaned_data['rut'])
+            email_hash = enmascarar_identificador(email_norm)
+            nombre_completo = form.cleaned_data['nombre_completo']
+
+            user_creado = None
+            codigo_plano = None
+            duplicado = False
+
+            try:
+                with transaction.atomic():
+                    existe_usuario = (
+                        User.objects.filter(Q(email__iexact=email_norm) | Q(username__iexact=email_norm)).exists()
+                        or PerfilPsicologo.objects.filter(
+                            Q(email__iexact=email_norm) | Q(rut_normalizado=rut_norm)
+                        ).exists()
+                    )
+                    if existe_usuario:
+                        duplicado = True
+                    else:
+                        user_creado = form.save()
+                        _, codigo_plano = emitir_codigo_verificacion(user_creado)
+            except IntegrityError:
+                duplicado = True
+                user_creado = None
+                codigo_plano = None
+                logger.warning(
+                    'Conflicto de integridad concurrente en registro email_hash=%s ip=%s',
+                    email_hash,
+                    ip,
+                )
+
+            if duplicado:
+                # Igualar tiempo de respuesta y no revelar si el correo o RUT ya existen.
+                make_password('psychotest-anti-enumeration-dummy-password')
+                logger.warning(
+                    'Intento de registro con identificador existente email_hash=%s ip=%s',
+                    email_hash,
+                    ip,
+                )
+            else:
+                enviar_correo_verificacion(email_norm, codigo_plano, nombre_completo=nombre_completo)
+                # Activar cooldown de reenvío para evitar abuso inmediatamente después del registro.
+                registrar_intento_fallido(
+                    'resend_cooldown',
+                    email_norm,
+                    max_intentos=1,
+                    ventana_segundos=cooldown_reenvio,
+                    bloqueo_segundos=cooldown_reenvio,
+                )
+                # Cuota de cuentas creadas exitosamente por IP (no se reinicia tras éxito).
+                registrar_intento_fallido(
+                    'registro_ok_ip',
+                    ip,
+                    max_intentos=max_cuotas,
+                    ventana_segundos=ventana_cuotas,
+                    bloqueo_segundos=ventana_cuotas,
+                )
+                logger.info(
+                    'Cuenta de psicólogo creada pendiente de verificación user_id=%s ip=%s',
+                    user_creado.pk,
+                    ip,
+                )
+
             limpiar_intentos('registro_ip', ip)
-            login(request, user)
-            logger.info('Nueva cuenta de psicólogo registrada user_id=%s ip=%s', user.pk, ip)
-            return redirect('panel')
+            if email_raw:
+                limpiar_intentos('registro_email', email_raw)
+            request.session[VERIFICACION_EMAIL_SESSION_KEY] = email_norm
+            messages.info(request, mensaje_neutro)
+            return redirect('verificar_correo')
+
+        motivo_fallo = form.security_failure_reason or 'validation_error'
         registrar_intento_fallido(
             'registro_ip',
             ip,
-            max_intentos=MAX_INTENTOS_REGISTRO,
-            ventana_segundos=VENTANA_REGISTRO_SEGUNDOS,
-            bloqueo_segundos=VENTANA_REGISTRO_SEGUNDOS,
+            max_intentos=max_fallos,
+            ventana_segundos=ventana_fallos,
+            bloqueo_segundos=ventana_fallos,
         )
+        if email_raw:
+            registrar_intento_fallido(
+                'registro_email',
+                email_raw,
+                max_intentos=max_fallos,
+                ventana_segundos=ventana_fallos,
+                bloqueo_segundos=ventana_fallos,
+            )
+        logger.warning(
+            'Intento fallido de registro motivo=%s email_hash=%s ip=%s',
+            motivo_fallo,
+            email_hash,
+            ip,
+        )
+        if motivo_fallo.startswith('form_token_'):
+            form.renovar_token_formulario()
     else:
-        form = RegistroForm()
+        form = RegistroForm(initial={'form_token': generar_token_formulario()})
 
     return render(request, 'registro.html', {'form': form})
+
+
+@require_http_methods(['GET', 'POST'])
+def verificar_correo(request):
+    if request.user.is_authenticated:
+        return redirect('panel')
+
+    ip = obtener_ip_cliente(request)
+    minutos_exp = getattr(settings, 'EMAIL_VERIFICATION_EXPIRY_MINUTES', 10)
+    max_intentos = getattr(settings, 'EMAIL_VERIFICATION_MAX_ATTEMPTS', 5)
+    ventana_segundos = minutos_exp * 60
+    email_sesion = request.session.get(VERIFICACION_EMAIL_SESSION_KEY, '')
+
+    if request.method == 'POST':
+        email_raw = (request.POST.get('email') or '').strip().lower()
+        email_hash = enmascarar_identificador(email_raw)
+
+        bloqueado_ip = esta_bloqueado('verify_ip', ip)
+        bloqueado_email = bool(email_raw) and esta_bloqueado('verify_email', email_raw)
+        if bloqueado_ip or bloqueado_email:
+            restante = max(
+                obtener_bloqueo_segundos('verify_ip', ip),
+                obtener_bloqueo_segundos('verify_email', email_raw) if email_raw else 0,
+            )
+            minutos = max(1, (restante + 59) // 60)
+            logger.warning(
+                'Verificación de correo bloqueada email_hash=%s ip=%s retry_after=%s',
+                email_hash,
+                ip,
+                restante,
+            )
+            messages.error(
+                request,
+                f'Demasiados intentos de verificación. Intente nuevamente en {minutos} minuto(s).',
+            )
+            resp = render(
+                request,
+                'verificar_correo.html',
+                {
+                    'form': VerificarCorreoForm(initial={'email': email_raw or email_sesion}),
+                    'email_inicial': email_raw or email_sesion,
+                    'minutos_expiracion': minutos_exp,
+                },
+                status=429,
+            )
+            resp['Retry-After'] = str(restante)
+            return resp
+
+        form = VerificarCorreoForm(request.POST)
+        if form.is_valid():
+            email_norm = form.cleaned_data['email']
+            codigo = form.cleaned_data['codigo']
+            es_valido, motivo = verificar_codigo_usuario(email_norm, codigo)
+            if es_valido:
+                limpiar_intentos('verify_ip', ip)
+                limpiar_intentos('verify_email', email_norm)
+                request.session.pop(VERIFICACION_EMAIL_SESSION_KEY, None)
+                request.session.pop(PACIENTE_SESSION_KEY, None)
+                logger.info(
+                    'Correo verificado exitosamente email_hash=%s ip=%s',
+                    enmascarar_identificador(email_norm),
+                    ip,
+                )
+                messages.success(
+                    request,
+                    'Tu correo electrónico ha sido verificado correctamente. Ya puedes iniciar sesión.',
+                )
+                return redirect('login')
+
+            registrar_intento_fallido(
+                'verify_ip',
+                ip,
+                max_intentos=max_intentos * 2,
+                ventana_segundos=ventana_segundos,
+                bloqueo_segundos=ventana_segundos,
+            )
+            registrar_intento_fallido(
+                'verify_email',
+                email_norm,
+                max_intentos=max_intentos,
+                ventana_segundos=ventana_segundos,
+                bloqueo_segundos=ventana_segundos,
+            )
+            logger.warning(
+                'Intento fallido de verificación de correo motivo=%s email_hash=%s ip=%s',
+                motivo,
+                enmascarar_identificador(email_norm),
+                ip,
+            )
+            form.add_error(
+                None,
+                'El código ingresado no es válido o ha expirado. Verifica tus datos o solicita un nuevo código.',
+            )
+            email_sesion = email_norm
+        else:
+            registrar_intento_fallido(
+                'verify_ip',
+                ip,
+                max_intentos=max_intentos * 2,
+                ventana_segundos=ventana_segundos,
+                bloqueo_segundos=ventana_segundos,
+            )
+    else:
+        form = VerificarCorreoForm(initial={'email': email_sesion})
+
+    return render(
+        request,
+        'verificar_correo.html',
+        {
+            'form': form,
+            'email_inicial': email_sesion,
+            'minutos_expiracion': minutos_exp,
+        },
+    )
+
+
+@require_POST
+def reenviar_codigo(request):
+    if request.user.is_authenticated:
+        return redirect('panel')
+
+    ip = obtener_ip_cliente(request)
+    minutos_exp = getattr(settings, 'EMAIL_VERIFICATION_EXPIRY_MINUTES', 10)
+    cooldown = getattr(settings, 'EMAIL_VERIFICATION_RESEND_COOLDOWN_SECONDS', 60)
+    max_reenvios = getattr(settings, 'EMAIL_VERIFICATION_MAX_RESENDS_PER_HOUR', 5)
+    ventana_hora = 3600
+
+    form = ReenviarCodigoForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, 'Ingrese un correo electrónico válido para solicitar un nuevo código.')
+        return redirect('verificar_correo')
+
+    email_norm = form.cleaned_data['email']
+    email_hash = enmascarar_identificador(email_norm)
+    request.session[VERIFICACION_EMAIL_SESSION_KEY] = email_norm
+
+    bloqueado_cooldown = esta_bloqueado('resend_cooldown', email_norm)
+    bloqueado_email = esta_bloqueado('resend_email', email_norm)
+    bloqueado_ip = esta_bloqueado('resend_ip', ip)
+    if bloqueado_cooldown or bloqueado_email or bloqueado_ip:
+        restante = max(
+            obtener_bloqueo_segundos('resend_cooldown', email_norm),
+            obtener_bloqueo_segundos('resend_email', email_norm),
+            obtener_bloqueo_segundos('resend_ip', ip),
+        )
+        logger.warning(
+            'Reenvío de código bloqueado email_hash=%s ip=%s retry_after=%s',
+            email_hash,
+            ip,
+            restante,
+        )
+        messages.error(
+            request,
+            f'Debes esperar {restante} segundo(s) antes de solicitar un nuevo código.',
+        )
+        resp = render(
+            request,
+            'verificar_correo.html',
+            {
+                'form': VerificarCorreoForm(initial={'email': email_norm}),
+                'email_inicial': email_norm,
+                'minutos_expiracion': minutos_exp,
+            },
+            status=429,
+        )
+        resp['Retry-After'] = str(restante)
+        return resp
+
+    registrar_intento_fallido(
+        'resend_cooldown',
+        email_norm,
+        max_intentos=1,
+        ventana_segundos=cooldown,
+        bloqueo_segundos=cooldown,
+    )
+    registrar_intento_fallido(
+        'resend_email',
+        email_norm,
+        max_intentos=max_reenvios,
+        ventana_segundos=ventana_hora,
+        bloqueo_segundos=ventana_hora,
+    )
+    registrar_intento_fallido(
+        'resend_ip',
+        ip,
+        max_intentos=max_reenvios * 2,
+        ventana_segundos=ventana_hora,
+        bloqueo_segundos=ventana_hora,
+    )
+
+    perfil = (
+        PerfilPsicologo.objects.select_related('usuario')
+        .filter(email__iexact=email_norm)
+        .first()
+    )
+    if perfil is not None and not perfil.correo_verificado:
+        if not excede_limite_reenvios_db(perfil.usuario):
+            _, codigo_plano = emitir_codigo_verificacion(perfil.usuario)
+            enviar_correo_verificacion(email_norm, codigo_plano, nombre_completo=perfil.nombre_completo)
+            logger.info('Nuevo código de verificación emitido user_id=%s ip=%s', perfil.usuario_id, ip)
+        else:
+            make_password('psychotest-anti-enumeration-dummy-otp')
+            logger.warning(
+                'Límite horario en BD alcanzado para reenvío email_hash=%s ip=%s',
+                email_hash,
+                ip,
+            )
+    else:
+        make_password('psychotest-anti-enumeration-dummy-otp')
+
+    # Mensaje idéntico exista o no la cuenta para evitar enumeración.
+    messages.info(
+        request,
+        f'Si el correo corresponde a una cuenta pendiente de verificación, '
+        f'enviamos un nuevo código de 6 dígitos (válido por {minutos_exp} minutos).',
+    )
+    return redirect('verificar_correo')
 
 
 # ---------------------------------------------------------------------------
@@ -731,21 +1122,19 @@ def paciente_salir(request):
 def paciente_panel(request):
     paciente = request.paciente_actual
     _actualizar_vencidas(postulante=paciente)
-    evaluaciones_asignadas = paciente.evaluaciones.select_related(
-        'instrumento'
+    evaluaciones_asignadas = _con_progreso(
+        paciente.evaluaciones.select_related('instrumento')
     ).order_by('fecha_creacion')
 
-    tarjetas = []
-    for ev in evaluaciones_asignadas:
-        total = ev.instrumento.preguntas.count()
-        respondidas = ev.respuestas.count()
-        progreso = min(100, int((respondidas * 100) / total)) if total else 0
-        tarjetas.append({
+    tarjetas = [
+        {
             'evaluacion': ev,
-            'total_preguntas': total,
-            'respondidas': respondidas,
-            'progreso': progreso,
-        })
+            'total_preguntas': ev.total_preguntas_count,
+            'respondidas': ev.respondidas_count,
+            'progreso': ev.progreso_porcentaje(),
+        }
+        for ev in evaluaciones_asignadas
+    ]
 
     return render(
         request,
@@ -755,41 +1144,50 @@ def paciente_panel(request):
 
 
 def evaluacion_por_token(request, token):
-    """Ruta publica compatible con enlaces.html, protegida por verificacion del postulante."""
-    paciente_id = request.session.get(PACIENTE_SESSION_KEY)
-    if paciente_id:
-        evaluacion = Evaluacion.objects.filter(token=token, postulante_id=paciente_id).first()
-        if evaluacion:
-            return redirect('evaluacion_realizar', token=token)
-        request.session.pop(PACIENTE_SESSION_KEY, None)
-    next_url = quote(reverse('evaluacion_realizar', kwargs={'token': token}), safe='/:')
-    return redirect(f"{reverse('paciente_acceso')}?next={next_url}")
+    """El enlace secreto da acceso únicamente a la evaluación que identifica."""
+    get_object_or_404(Evaluacion, token=token)
+    return redirect('evaluacion_realizar', token=token)
 
 
-@paciente_requerido
 def evaluacion_realizar(request, token):
-    paciente = request.paciente_actual
     evaluacion = get_object_or_404(
         Evaluacion.objects.select_related('instrumento', 'postulante'),
         token=token,
-        postulante=paciente,
     )
     evaluacion.actualizar_estado_si_vencida()
 
     if evaluacion.estado == 'completada':
-        messages.info(request, 'Esta evaluación ya fue completada y no puede modificarse.')
-        return redirect('paciente_panel')
+        return render(
+            request,
+            'evaluacion_estado.html',
+            {
+                'titulo_estado': 'Evaluación finalizada',
+                'mensaje_estado': 'Muchas gracias. El psicólogo evaluará tus respuestas.',
+            },
+        )
     if evaluacion.estado == 'vencida':
-        messages.error(request, 'Esta evaluación se encuentra vencida.')
-        return redirect('paciente_panel')
+        return render(
+            request,
+            'evaluacion_estado.html',
+            {
+                'titulo_estado': 'Evaluación vencida',
+                'mensaje_estado': 'Esta evaluación ya no está disponible. Contacta a tu psicólogo.',
+            },
+        )
 
     preguntas = list(
         evaluacion.instrumento.preguntas.prefetch_related('alternativas').order_by('orden', 'id')
     )
     total_preguntas = len(preguntas)
     if total_preguntas == 0:
-        messages.warning(request, 'Este instrumento aún no tiene preguntas configuradas.')
-        return redirect('paciente_panel')
+        return render(
+            request,
+            'evaluacion_estado.html',
+            {
+                'titulo_estado': 'Evaluación no disponible',
+                'mensaje_estado': 'Esta evaluación aún no está disponible. Contacta a tu psicólogo.',
+            },
+        )
 
     preguntas_por_orden = {p.orden: p for p in preguntas}
     ordenes = [p.orden for p in preguntas]
@@ -808,9 +1206,16 @@ def evaluacion_realizar(request, token):
 
         alternativa_id_raw = request.POST.get('alternativa')
         if alternativa_id_raw:
+            try:
+                alternativa_id = int(alternativa_id_raw)
+            except (TypeError, ValueError):
+                messages.error(request, 'La alternativa seleccionada no es válida.')
+                return redirect(
+                    f"{reverse('evaluacion_realizar', kwargs={'token': token})}?q={pregunta_actual.orden}"
+                )
             alternativa = get_object_or_404(
                 Alternativa,
-                pk=alternativa_id_raw,
+                pk=alternativa_id,
                 pregunta=pregunta_actual,
             )
             Respuesta.objects.update_or_create(
@@ -863,11 +1268,23 @@ def evaluacion_realizar(request, token):
                 )
                 evaluacion_bloqueada.actualizar_estado_si_vencida()
                 if evaluacion_bloqueada.estado == 'completada':
-                    messages.info(request, 'Esta evaluación ya fue completada y no puede modificarse.')
-                    return redirect('paciente_panel')
+                    return render(
+                        request,
+                        'evaluacion_estado.html',
+                        {
+                            'titulo_estado': 'Evaluación finalizada',
+                            'mensaje_estado': 'Muchas gracias. El psicólogo evaluará tus respuestas.',
+                        },
+                    )
                 if evaluacion_bloqueada.estado == 'vencida':
-                    messages.error(request, 'Esta evaluación se encuentra vencida.')
-                    return redirect('paciente_panel')
+                    return render(
+                        request,
+                        'evaluacion_estado.html',
+                        {
+                            'titulo_estado': 'Evaluación vencida',
+                            'mensaje_estado': 'Esta evaluación ya no está disponible. Contacta a tu psicólogo.',
+                        },
+                    )
 
                 puntaje_total, resumen = calcular_resultado_evaluacion(evaluacion_bloqueada)
                 evaluacion_bloqueada.estado = 'completada'
@@ -883,11 +1300,7 @@ def evaluacion_realizar(request, token):
                     ]
                 )
                 evaluacion = evaluacion_bloqueada
-            messages.success(
-                request,
-                f'Evaluación "{evaluacion.instrumento.nombre}" finalizada y guardada correctamente.',
-            )
-            return redirect('paciente_panel')
+            return redirect('evaluacion_realizar', token=token)
 
         # Accion por defecto: siguiente
         if pregunta_actual.id not in respuestas_map:

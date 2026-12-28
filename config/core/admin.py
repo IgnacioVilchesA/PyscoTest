@@ -1,17 +1,44 @@
 from django.contrib import admin
-from .models import Alternativa, Evaluacion, Instrumento, PerfilPsicologo, Postulante, Pregunta, Respuesta
+from .models import (
+    Alternativa,
+    CodigoVerificacionCorreo,
+    Evaluacion,
+    Instrumento,
+    PerfilPsicologo,
+    Postulante,
+    Pregunta,
+    Respuesta,
+)
 
 
 @admin.register(PerfilPsicologo)
 class PerfilPsicologoAdmin(admin.ModelAdmin):
-    list_display = ('nombre_completo', 'rut', 'usuario')
-    search_fields = ('nombre_completo', 'rut', 'rut_normalizado', 'usuario__email')
-    readonly_fields = ('rut_normalizado',)
+    list_display = ('nombre_completo', 'email', 'rut', 'correo_verificado', 'usuario')
+    list_filter = ('correo_verificado',)
+    search_fields = ('nombre_completo', 'email', 'rut', 'rut_normalizado', 'usuario__email')
+    readonly_fields = ('rut_normalizado', 'fecha_verificacion')
+
+
+@admin.register(CodigoVerificacionCorreo)
+class CodigoVerificacionCorreoAdmin(admin.ModelAdmin):
+    list_display = ('usuario', 'creado_en', 'expira_en', 'intentos', 'usado', 'invalido')
+    list_filter = ('usado', 'invalido')
+    exclude = ('codigo_hash',)
+    readonly_fields = ('usuario', 'creado_en', 'expira_en', 'intentos', 'usado', 'invalido')
 
 
 @admin.register(Postulante)
 class PostulanteAdmin(admin.ModelAdmin):
-    list_display = ('nombre_completo', 'rut', 'fecha_nacimiento', 'correo', 'cargo', 'creado_por')
+    list_display = (
+        'nombre_completo',
+        'tipo_documento',
+        'rut',
+        'pais_documento',
+        'fecha_nacimiento',
+        'correo',
+        'cargo',
+        'creado_por',
+    )
     search_fields = ('nombre_completo', 'rut', 'rut_normalizado', 'correo')
     exclude = ('codigo_acceso_hash',)
     readonly_fields = ('rut_normalizado', 'codigo_acceso_actualizado', 'fecha_registro')

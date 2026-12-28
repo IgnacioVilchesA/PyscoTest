@@ -21,6 +21,7 @@ Para comprobar la conexión y preparar la base, desde `config` ejecuta:
 No guardes contraseñas ni claves en el código fuente.
 
 Psicólogos, postulantes, asignaciones, respuestas y resultados se almacenan en la base de datos configurada por Django. Los resultados incluyen el puntaje y el resumen calculado al completar una evaluación.
+Los postulantes pueden identificarse con RUT chileno (con dígito verificador validado) o con documento extranjero, especificando tipo y país emisor. El nombre completo exige nombre(s) y ambos apellidos.
 
 ## Seguridad
 
@@ -28,12 +29,14 @@ El proyecto incluye medidas de endurecimiento listas para desarrollo y producci�
 
 - **Configuración segura en producción (`DJANGO_DEBUG=False`)**: exige `DJANGO_SECRET_KEY` fuerte (>= 32 caracteres), activa HTTPS obligatorio, HSTS (1 año), cookies `Secure`/`HttpOnly`/`SameSite=Lax` y `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS` por variables de entorno.
 - **Control de acceso y aislamiento (anti-IDOR)**: todas las vistas de gestión (incluida la edición de preguntas) exigen autenticación y cada psicólogo solo accede a sus propios postulantes y evaluaciones (superusuarios ven todo).
+- **Enlaces de evaluación**: cada enlace con token UUID permite responder solo la evaluación asignada, sin cuenta ni ingreso para el postulante. El enlace funciona como credencial privada: compártelo únicamente con la persona evaluada; los resultados permanecen en el panel del psicólogo.
 - **Protección contra fuerza bruta en servidor**: bloqueo temporal por IP y usuario/RUT en caché de servidor para login de psicólogos, acceso de postulantes y registro.
 - **CSRF y sesiones**: cierre de sesión solo por `POST` con token CSRF, rotación de clave de sesión (`cycle_key`) al autenticar postulantes, expiración al cerrar navegador y expiración de 2 horas.
 - **Validación y redirecciones**: validación de dígito verificador de RUT chileno (módulo 11), protección contra *Open Redirect* en el parámetro `next`, código opcional de invitación (`DJANGO_REGISTRATION_CODE`) y mitigación de *double-submit* con `select_for_update`.
 - **Cabeceras HTTP**: `Content-Security-Policy` con *nonce*, `Permissions-Policy`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin` y `Cache-Control: no-store` en vistas con datos clínicos.
 - **Auditoría**: eventos de seguridad registrados en el logger `core.security` (sin almacenar contraseñas ni códigos en texto plano).
-- **Nota para despliegue multi-proceso**: en producción con múltiples workers, reemplaza `LocMemCache` en `CACHES` por Redis o Memcached para compartir los contadores de bloqueo entre procesos.
+- **Nota para despliegue multi-proceso**: en producción con múltiples workers, reemplaza `LocMemCache` por Redis (`REDIS_URL`), Memcached o `DatabaseCache` (`DJANGO_CACHE_BACKEND`) para compartir los contadores de bloqueo entre procesos.
+- **Operación, retención, respaldos y validación clínica**: consulta [docs/seguridad_y_operacion.md](docs/seguridad_y_operacion.md) para la configuración de correo SMTP, caché compartida, comando `purgar_datos_vencidos`, respaldos cifrados y la matriz de auditoría contra las fichas técnicas (`BIS-11`, `IDARE`, `PID-5-BF`, `KOSTICK`).
 
 ## Despliegue en Vercel
 

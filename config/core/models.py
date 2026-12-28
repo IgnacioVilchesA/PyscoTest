@@ -5,7 +5,7 @@ from django.contrib.auth.hashers import check_password, make_password
 from django.db import models
 from django.utils import timezone
 
-from .utils import generar_codigo_plano, normalizar_rut
+from .utils import formatear_rut, generar_codigo_plano, hash_identificador, normalizar_rut
 
 
 class PerfilPsicologo(models.Model):
@@ -15,17 +15,82 @@ class PerfilPsicologo(models.Model):
         related_name='perfil_psicologo',
     )
     nombre_completo = models.CharField(max_length=150)
+    email = models.EmailField(max_length=150, unique=True)
     rut = models.CharField(max_length=20)
     rut_normalizado = models.CharField(max_length=16, unique=True)
+    correo_verificado = models.BooleanField(default=False)
+    fecha_verificacion = models.DateTimeField(null=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if self.email:
+            self.email = self.email.strip().lower()
+        elif self.usuario_id and self.usuario.email:
+            self.email = self.usuario.email.strip().lower()
+        if self.rut:
+            self.rut = formatear_rut(self.rut)
+            self.rut_normalizado = normalizar_rut(self.rut)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.nombre_completo
 
 
+class CodigoVerificacionCorreo(models.Model):
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='codigos_verificacion',
+    )
+    codigo_hash = models.CharField(max_length=128)
+    creado_en = models.DateTimeField(auto_now_add=True)
+    expira_en = models.DateTimeField(db_index=True)
+    intentos = models.PositiveSmallIntegerField(default=0)
+    usado = models.BooleanField(default=False)
+    invalido = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ('-creado_en', '-id')
+        indexes = [
+            models.Index(
+                fields=['usuario', 'usado', 'invalido', 'expira_en'],
+                name='core_codver_usr_estado_idx',
+            ),
+        ]
+
+    def esta_expirado(self) -> bool:
+        return timezone.now() >= self.expira_en
+
+    def esta_vigente(self) -> bool:
+        return not self.usado and not self.invalido and not self.esta_expirado()
+
+    def verificar_codigo(self, codigo_plano: str) -> bool:
+        if not self.codigo_hash or not codigo_plano:
+            return False
+        return check_password(codigo_plano.strip(), self.codigo_hash)
+
+    def __str__(self):
+        estado = 'usado' if self.usado else ('inválido' if self.invalido else 'activo')
+        return f'Código verificación user_id={self.usuario_id} ({estado})'
+
+
 class Postulante(models.Model):
+    TIPOS_DOCUMENTO = [
+        ('rut_chileno', 'RUT chileno'),
+        ('cedula_extranjera', 'Cédula de identidad extranjera'),
+        ('pasaporte', 'Pasaporte'),
+        ('otro', 'Otro documento'),
+    ]
+
     nombre_completo = models.CharField(max_length=150)
-    rut = models.CharField(max_length=12, unique=True)
+    tipo_documento = models.CharField(
+        max_length=24,
+        choices=TIPOS_DOCUMENTO,
+        default='rut_chileno',
+    )
+    pais_documento = models.CharField(max_length=80, default='Chile')
+    rut = models.CharField(max_length=100)
     rut_normalizado = models.CharField(max_length=16, unique=True, blank=True, null=True)
+    identificador_hash = models.CharField(max_length=64, unique=True, editable=False)
     fecha_nacimiento = models.DateField(null=True, blank=True)
     correo = models.EmailField(blank=True)
     cargo = models.CharField(max_length=100, blank=True)
@@ -41,9 +106,28 @@ class Postulante(models.Model):
     fecha_registro = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
-        self.rut = self.rut.strip().upper()
-        norm = normalizar_rut(self.rut)
-        self.rut_normalizado = norm or None
+        self.rut = ' '.join(self.rut.strip().upper().split())
+        if self.tipo_documento == 'rut_chileno':
+            self.pais_documento = 'Chile'
+            self.rut = formatear_rut(self.rut)
+            self.rut_normalizado = normalizar_rut(self.rut) or None
+        else:
+            self.rut_normalizado = None
+        self.identificador_hash = hash_identificador(
+            self.tipo_documento,
+            self.pais_documento,
+            self.rut,
+        )
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None and {
+            'rut',
+            'tipo_documento',
+            'pais_documento',
+        }.intersection(update_fields):
+            kwargs['update_fields'] = set(update_fields) | {
+                'rut_normalizado',
+                'identificador_hash',
+            }
         super().save(*args, **kwargs)
 
     def generar_codigo_acceso(self) -> str:
@@ -186,10 +270,14 @@ class Evaluacion(models.Model):
         return False
 
     def progreso_porcentaje(self) -> int:
-        total = self.instrumento.preguntas.count()
+        total = getattr(self, 'total_preguntas_count', None)
+        if total is None:
+            total = self.instrumento.preguntas.count()
         if total == 0:
             return 0
-        respondidas = self.respuestas.count()
+        respondidas = getattr(self, 'respondidas_count', None)
+        if respondidas is None:
+            respondidas = self.respuestas.count()
         return min(100, int((respondidas * 100) / total))
 
     def __str__(self):

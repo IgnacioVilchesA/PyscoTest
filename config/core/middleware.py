@@ -16,6 +16,10 @@ SENSITIVE_PATH_PREFIXES = (
     '/mi-cuenta/',
     '/paciente/',
     '/evaluacion/',
+    '/registro/',
+    '/verificar-correo/',
+    '/login/',
+    '/password-reset/',
 )
 
 

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo_estado }} | PsychoTest{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5 text-center">
+                <div class="{% if titulo_estado == 'Evaluación finalizada' %}text-success{% else %}text-warning{% endif %} fs-1 mb-3">
+                    <i class="{% if titulo_estado == 'Evaluación finalizada' %}bi bi-check-circle{% else %}bi bi-exclamation-circle{% endif %}"></i>
+                </div>
+                <h1 class="h3 fw-bold mb-3">{{ titulo_estado }}</h1>
+                <p class="text-secondary mb-0">{{ mensaje_estado }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

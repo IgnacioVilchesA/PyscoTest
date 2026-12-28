@@ -1,5 +1,5 @@
 from django.contrib.auth import views as auth_views
-from django.urls import path
+from django.urls import path, reverse_lazy
 
 from . import views
 
@@ -37,6 +37,8 @@ urlpatterns = [
 
     path('logout/', views.cerrar_sesion, name='logout'),
     path('registro/', views.registro, name='registro'),
+    path('verificar-correo/', views.verificar_correo, name='verificar_correo'),
+    path('verificar-correo/reenviar/', views.reenviar_codigo, name='reenviar_codigo'),
 
     path(
         'password-reset/',
@@ -44,7 +46,7 @@ urlpatterns = [
             template_name='password_reset.html',
             email_template_name='password_reset_email.txt',
             subject_template_name='password_reset_subject.txt',
-            success_url='/password-reset/enviado/',
+            success_url=reverse_lazy('password_reset_done'),
         ),
         name='password_reset',
     ),
@@ -59,7 +61,7 @@ urlpatterns = [
         'password-reset/<uidb64>/<token>/',
         auth_views.PasswordResetConfirmView.as_view(
             template_name='password_reset_confirm.html',
-            success_url='/password-reset/completo/',
+            success_url=reverse_lazy('password_reset_complete'),
         ),
         name='password_reset_confirm',
     ),

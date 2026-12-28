@@ -10,32 +10,52 @@
                 <div class="card-body p-4 p-md-5">
                     <h2 class="fw-bold text-center mb-4">Crear cuenta de psicólogo</h2>
 
-                    <form method="post">
+                    <form method="post" id="registro-form">
                         {% csrf_token %}
+                        {{ form.form_token }}
 
-                        {% if form.non_field_errors %}
-                            <div class="alert alert-danger">
+                        {% if form.non_field_errors or form.form_token.errors or form.website.errors %}
+                            <div class="alert alert-danger" role="alert">
                                 {{ form.non_field_errors }}
+                                {{ form.form_token.errors }}
+                                {{ form.website.errors }}
                             </div>
                         {% endif %}
 
                         {% for field in form %}
-                            <div class="mb-3">
-                                <label class="form-label" for="{{ field.id_for_label }}">
-                                    {{ field.label }}
-                                </label>
-                                {{ field }}
-                                {% if field.errors %}
-                                    <div class="text-danger small mt-1">
-                                        {{ field.errors }}
-                                    </div>
-                                {% endif %}
-                                {% if field.help_text %}
-                                    <div class="text-secondary small mt-1">
-                                        {{ field.help_text|safe }}
-                                    </div>
-                                {% endif %}
-                            </div>
+                            {% if field.name == 'form_token' %}
+                                {# Renderizado arriba como campo oculto #}
+                            {% elif field.name == 'website' %}
+                                <div class="d-none" aria-hidden="true">
+                                    <label for="{{ field.id_for_label }}">Sitio web</label>
+                                    {{ field }}
+                                </div>
+                            {% else %}
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+                                    </label>
+                                    {{ field }}
+                                    {% if field.errors %}
+                                        <div class="text-danger small mt-1" role="alert">
+                                            {{ field.errors }}
+                                        </div>
+                                    {% endif %}
+                                    {% if field.name == 'password1' %}
+                                        <ul class="list-unstyled small mt-2 mb-0 text-secondary" id="password-requisitos" aria-live="polite">
+                                            <li data-req="length"><i class="bi bi-circle me-1"></i>Entre 10 y 128 caracteres</li>
+                                            <li data-req="upper"><i class="bi bi-circle me-1"></i>Al menos una letra mayúscula</li>
+                                            <li data-req="lower"><i class="bi bi-circle me-1"></i>Al menos una letra minúscula</li>
+                                            <li data-req="digit"><i class="bi bi-circle me-1"></i>Al menos un número</li>
+                                            <li data-req="special"><i class="bi bi-circle me-1"></i>Al menos un símbolo especial (ej. - _ ! @ # $)</li>
+                                        </ul>
+                                    {% elif field.help_text %}
+                                        <div class="text-secondary small mt-1">
+                                            {{ field.help_text|safe }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
                         {% endfor %}
 
                         <button type="submit" class="btn btn-primary btn-lg w-100">
@@ -52,4 +72,40 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script nonce="{{ request.csp_nonce }}">
+    (function () {
+        const pwd = document.getElementById('{{ form.password1.id_for_label }}');
+        const list = document.getElementById('password-requisitos');
+        if (!pwd || !list) return;
+
+        const rules = {
+            length: (v) => v.length >= 10 && v.length <= 128,
+            upper: (v) => /[A-ZÁÉÍÓÚÑ]/.test(v),
+            lower: (v) => /[a-záéíóúñ]/.test(v),
+            digit: (v) => /\d/.test(v),
+            special: (v) => /[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ\s]/.test(v),
+        };
+
+        const update = () => {
+            const val = pwd.value || '';
+            Object.entries(rules).forEach(([key, test]) => {
+                const item = list.querySelector(`[data-req="${key}"]`);
+                if (!item) return;
+                const ok = test(val);
+                item.classList.toggle('text-success', ok);
+                item.classList.toggle('text-secondary', !ok);
+                const icon = item.querySelector('i');
+                if (icon) {
+                    icon.className = ok ? 'bi bi-check-circle-fill me-1' : 'bi bi-circle me-1';
+                }
+            });
+        };
+
+        pwd.addEventListener('input', update);
+        update();
+    })();
+</script>
 {% endblock %}

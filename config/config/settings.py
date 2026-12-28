@@ -35,8 +35,11 @@ def _env_list(name: str, default: list[str]) -> list[str]:
     return [item.strip() for item in raw.split(',') if item.strip()]
 
 
+# Detección automática del entorno Vercel antes de evaluar DEBUG, SECRET_KEY y ALLOWED_HOSTS.
+IS_VERCEL = _env_bool('VERCEL', default=False)
+
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = _env_bool('DJANGO_DEBUG', default=True)
+DEBUG = _env_bool('DJANGO_DEBUG', default=not IS_VERCEL)
 
 # SECURITY WARNING: keep the secret key used in production secret!
 _secret_key_env = os.environ.get('DJANGO_SECRET_KEY', '').strip()
@@ -53,11 +56,6 @@ if not DEBUG and (SECRET_KEY.startswith('django-insecure-') or len(SECRET_KEY) <
     raise ImproperlyConfigured(
         'DJANGO_SECRET_KEY debe ser una clave aleatoria segura de al menos 32 caracteres en producción.'
     )
-
-# Detección automática del entorno Vercel.
-IS_VERCEL = _env_bool('VERCEL', default=False)
-if os.environ.get('DJANGO_DEBUG') is None and IS_VERCEL:
-    DEBUG = False
 
 ALLOWED_HOSTS = _env_list(
     'DJANGO_ALLOWED_HOSTS',
@@ -85,6 +83,39 @@ TRUST_X_FORWARDED_FOR = _env_bool('DJANGO_TRUST_X_FORWARDED_FOR', default=IS_VER
 
 # Código opcional para restringir el autoregistro de psicólogos en producción.
 REGISTRATION_CODE = os.environ.get('DJANGO_REGISTRATION_CODE', '').strip()
+
+# Controles de seguridad y anti-abuso para el registro de usuarios.
+REGISTRATION_MIN_FORM_SECONDS = int(os.environ.get('DJANGO_REGISTRATION_MIN_FORM_SECONDS') or '2')
+REGISTRATION_MAX_FORM_SECONDS = int(os.environ.get('DJANGO_REGISTRATION_MAX_FORM_SECONDS') or '3600')
+REGISTRATION_REQUIRE_FORM_TOKEN = _env_bool('DJANGO_REGISTRATION_REQUIRE_FORM_TOKEN', default=False)
+REGISTRATION_MAX_FAILED_ATTEMPTS = int(os.environ.get('DJANGO_REGISTRATION_MAX_FAILED_ATTEMPTS') or '10')
+REGISTRATION_MAX_ACCOUNTS_PER_IP = int(os.environ.get('DJANGO_REGISTRATION_MAX_ACCOUNTS_PER_IP') or '5')
+REGISTRATION_RATE_WINDOW_SECONDS = int(os.environ.get('DJANGO_REGISTRATION_RATE_WINDOW_SECONDS') or '600')
+REGISTRATION_QUOTA_WINDOW_SECONDS = int(os.environ.get('DJANGO_REGISTRATION_QUOTA_WINDOW_SECONDS') or '3600')
+EMAIL_VERIFICATION_EXPIRY_MINUTES = int(os.environ.get('DJANGO_EMAIL_VERIFICATION_EXPIRY_MINUTES') or '10')
+EMAIL_VERIFICATION_MAX_ATTEMPTS = int(os.environ.get('DJANGO_EMAIL_VERIFICATION_MAX_ATTEMPTS') or '5')
+EMAIL_VERIFICATION_RESEND_COOLDOWN_SECONDS = int(
+    os.environ.get('DJANGO_EMAIL_VERIFICATION_RESEND_COOLDOWN_SECONDS') or '60'
+)
+EMAIL_VERIFICATION_MAX_RESENDS_PER_HOUR = int(
+    os.environ.get('DJANGO_EMAIL_VERIFICATION_MAX_RESENDS_PER_HOUR') or '5'
+)
+BLOCKED_EMAIL_DOMAINS = _env_list(
+    'DJANGO_BLOCKED_EMAIL_DOMAINS',
+    [
+        '10minutemail.com',
+        'guerrillamail.com',
+        'guerrillamail.info',
+        'maildrop.cc',
+        'mailinator.com',
+        'sharklasers.com',
+        'temp-mail.org',
+        'tempmail.com',
+        'throwawaymail.com',
+        'trashmail.com',
+        'yopmail.com',
+    ],
+)
 
 
 # Application definition
@@ -195,6 +226,13 @@ AUTH_PASSWORD_VALIDATORS = [
         'OPTIONS': {'min_length': 10},
     },
     {
+        'NAME': 'core.validators.MaximumLengthValidator',
+        'OPTIONS': {'max_length': 128},
+    },
+    {
+        'NAME': 'core.validators.PasswordComplexityValidator',
+    },
+    {
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
     },
     {
@@ -236,14 +274,43 @@ if not DEBUG:
         SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
-# Cache (usada por rate limiting en servidor)
+# Cache (usada por rate limiting en servidor; soporta Redis, Memcached o DatabaseCache)
 
-CACHES = {
-    'default': {
-        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-        'LOCATION': 'psychotest-security-cache',
+_cache_backend = os.environ.get('DJANGO_CACHE_BACKEND', '').strip()
+_cache_location = os.environ.get('DJANGO_CACHE_LOCATION', '').strip()
+_redis_url = (
+    os.environ.get('REDIS_URL', '').strip()
+    or os.environ.get('DJANGO_CACHE_URL', '').strip()
+)
+_cache_key_prefix = os.environ.get('DJANGO_CACHE_KEY_PREFIX', 'psychotest').strip()
+
+if _cache_backend:
+    CACHES = {
+        'default': {
+            'BACKEND': _cache_backend,
+            'LOCATION': _cache_location,
+            'KEY_PREFIX': _cache_key_prefix,
+        }
     }
-}
+elif _redis_url:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+            'LOCATION': _redis_url,
+            'KEY_PREFIX': _cache_key_prefix,
+        }
+    }
+else:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'psychotest-security-cache',
+            'KEY_PREFIX': _cache_key_prefix,
+        }
+    }
+
+# Política de retención sugerida de datos clínicos (en días; configurable por entorno)
+DATA_RETENTION_DAYS = int(os.environ.get('DATA_RETENTION_DAYS') or '365')
 
 
 # Logging de eventos de seguridad
@@ -299,9 +366,21 @@ STORAGES = {
 }
 
 
-# Email
+# Email (en desarrollo imprime en consola; en producción usa SMTP configurable por entorno)
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND',
+    'django.core.mail.backends.console.EmailBackend'
+    if DEBUG
+    else 'django.core.mail.backends.smtp.EmailBackend',
+)
+EMAIL_HOST = os.environ.get('EMAIL_HOST', '').strip()
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT') or '587')
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '').strip()
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = _env_bool('EMAIL_USE_TLS', default=True)
+EMAIL_USE_SSL = _env_bool('EMAIL_USE_SSL', default=False)
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'no-reply@psychotest.local').strip()
 
 
 # Authentication

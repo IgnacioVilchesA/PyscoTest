@@ -1,3 +1,4 @@
+import hashlib
 import re
 import secrets
 import unicodedata
@@ -27,6 +28,21 @@ def formatear_rut(rut: str) -> str:
         grupos.append(cuerpo[-3:])
         cuerpo = cuerpo[:-3]
     return f'{".".join(reversed(grupos))}-{dv}'
+
+
+def hash_identificador(tipo_documento: str, pais_documento: str, numero: str) -> str:
+    """Genera una clave estable para identificar documentos por tipo y país emisor."""
+    pais = unicodedata.normalize(
+        'NFKD',
+        unicodedata.normalize('NFKC', pais_documento or ''),
+    ).casefold()
+    pais = ''.join(caracter for caracter in pais if unicodedata.category(caracter) != 'Mn')
+    partes = (
+        (tipo_documento or '').strip().casefold(),
+        ' '.join(pais.split()),
+        ' '.join(unicodedata.normalize('NFKC', numero or '').split()).casefold(),
+    )
+    return hashlib.sha256('\0'.join(partes).encode('utf-8')).hexdigest()
 
 
 def normalizar_nombre(nombre: str) -> str:

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block titulo %}Verificar correo | PsychoTest{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="fw-bold text-center mb-2">Verifica tu correo electrónico</h2>
+                    <p class="text-secondary text-center small mb-4">
+                        Ingresa el código de 6 dígitos enviado a tu correo. El código expira en {{ minutos_expiracion }} minutos.
+                    </p>
+
+                    <form method="post" action="{% url 'verificar_correo' %}">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger" role="alert">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="{{ form.email.id_for_label }}">
+                                {{ form.email.label }}
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="text-danger small mt-1" role="alert">
+                                    {{ form.email.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="{{ form.codigo.id_for_label }}">
+                                {{ form.codigo.label }}
+                            </label>
+                            {{ form.codigo }}
+                            {% if form.codigo.errors %}
+                                <div class="text-danger small mt-1" role="alert">
+                                    {{ form.codigo.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Verificar y activar cuenta
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <form method="post" action="{% url 'reenviar_codigo' %}" class="text-center">
+                        {% csrf_token %}
+                        <p class="small text-secondary mb-2">¿No recibiste el código o expiró?</p>
+                        <div class="input-group">
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                placeholder="Tu correo electrónico"
+                                autocomplete="email"
+                                value="{{ email_inicial }}"
+                                required
+                            >
+                            <button type="submit" class="btn btn-outline-secondary">
+                                Reenviar código
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="d-flex justify-content-between small mt-4">
+                        <a href="{% url 'login' %}">Iniciar sesión</a>
+                        <a href="{% url 'registro' %}">Crear cuenta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -17,26 +17,6 @@
     </div>
 </div>
 
-{% if codigo_visible %}
-    <div class="alert alert-success border-success shadow-sm mb-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-                <h2 class="h5 fw-bold mb-1">
-                    <i class="bi bi-key-fill me-2"></i>Código de acceso individual generado
-                </h2>
-                <p class="mb-0">
-                    Entregue este código al postulante para que pueda ingresar junto con su nombre completo y RUT en
-                    <a href="{{ portal_url }}">{{ portal_url }}</a>. Por seguridad, el código no se volverá a mostrar después de recargar.
-                </p>
-            </div>
-            <div class="bg-white border border-success rounded-3 px-4 py-2 text-center">
-                <span class="small text-secondary d-block">Código individual</span>
-                <strong class="fs-4 font-monospace text-success">{{ codigo_visible }}</strong>
-            </div>
-        </div>
-    </div>
-{% endif %}
-
 <div class="row g-4">
     <div class="col-lg-5">
         <div class="card border-0 shadow-sm mb-4">
@@ -48,8 +28,11 @@
                     <dt class="col-sm-5 text-secondary">Nombre completo</dt>
                     <dd class="col-sm-7 fw-semibold">{{ paciente.nombre_completo }}</dd>
 
-                    <dt class="col-sm-5 text-secondary">RUT</dt>
+                    <dt class="col-sm-5 text-secondary">{{ paciente.get_tipo_documento_display }}</dt>
                     <dd class="col-sm-7">{{ paciente.rut }}</dd>
+
+                    <dt class="col-sm-5 text-secondary">País emisor</dt>
+                    <dd class="col-sm-7">{{ paciente.pais_documento }}</dd>
 
                     <dt class="col-sm-5 text-secondary">Fecha nacimiento</dt>
                     <dd class="col-sm-7">{{ paciente.fecha_nacimiento|date:"d/m/Y"|default:"No registrada" }}</dd>
@@ -60,44 +43,7 @@
                     <dt class="col-sm-5 text-secondary">Cargo</dt>
                     <dd class="col-sm-7">{{ paciente.cargo|default:"—" }}</dd>
 
-                    <dt class="col-sm-5 text-secondary">Acceso portal</dt>
-                    <dd class="col-sm-7">
-                        {% if paciente.tiene_codigo_acceso %}
-                            <span class="badge text-bg-success">Código configurado</span>
-                            {% if paciente.codigo_acceso_actualizado %}
-                                <div class="small text-secondary mt-1">
-                                    Actualizado: {{ paciente.codigo_acceso_actualizado|date:"d/m/Y H:i" }}
-                                </div>
-                            {% endif %}
-                        {% else %}
-                            <span class="badge text-bg-warning">Sin código</span>
-                        {% endif %}
-                    </dd>
                 </dl>
-
-                <hr>
-                <form method="post" action="{% url 'paciente_regenerar_codigo' paciente.pk %}">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-outline-dark btn-sm w-100">
-                        <i class="bi bi-shield-lock me-1"></i>Generar nuevo código de acceso individual
-                    </button>
-                </form>
-                <div class="mt-3">
-                    <label class="form-label small fw-semibold" for="portal-access-link">
-                        Enlace para compartir con el postulante
-                    </label>
-                    <div class="input-group">
-                        <input id="portal-access-link" class="form-control form-control-sm"
-                               type="url" value="{{ portal_url }}" readonly>
-                        <button id="btn-copiar-enlace" class="btn btn-outline-primary btn-sm" type="button">
-                            <i class="bi bi-clipboard me-1"></i>Copiar
-                        </button>
-                    </div>
-                    <div id="portal-access-feedback" class="small mt-1" aria-live="polite"></div>
-                    <p class="form-text mb-0">
-                        El postulante abrirá este enlace e ingresará su nombre, RUT y el código entregado por usted.
-                    </p>
-                </div>
             </div>
         </div>
     </div>
@@ -128,7 +74,7 @@
                                            type="checkbox"
                                            name="instrumentos"
                                            value="{{ item.instrumento.pk }}"
-                                           {% if item.instrumento.pk|stringformat:"s" in form.data.getlist %}checked{% endif %}>
+                                           {% if item.instrumento.pk|stringformat:"s" in instrumentos_seleccionados %}checked{% endif %}>
                                     <div>
                                         <div class="fw-semibold">{{ item.instrumento.nombre }}</div>
                                         <div class="small text-secondary">{{ item.preguntas_count }} preguntas</div>
@@ -193,6 +139,7 @@
                     <th>Asignada</th>
                     <th>Vencimiento</th>
                     <th>Completada</th>
+                    <th>Enlace para compartir</th>
                     <th class="text-end">Detalle</th>
                 </tr>
             </thead>
@@ -225,6 +172,18 @@
                     <td>{{ ev.fecha_creacion|date:"d/m/Y H:i" }}</td>
                     <td>{{ ev.fecha_vencimiento|date:"d/m/Y H:i" }}</td>
                     <td>{{ ev.fecha_completada|date:"d/m/Y H:i"|default:"—" }}</td>
+                    <td>
+                        <a href="{{ ev.enlace_compartir }}" target="_blank" rel="noopener"
+                           class="btn btn-sm btn-outline-primary mb-1">
+                            Abrir evaluación
+                        </a>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mb-1"
+                                data-copy-link="{{ ev.enlace_compartir }}"
+                                data-feedback-id="copy-feedback-{{ ev.pk }}">
+                            Copiar enlace
+                        </button>
+                        <div id="copy-feedback-{{ ev.pk }}" class="small" aria-live="polite"></div>
+                    </td>
                     <td class="text-end">
                         <a href="{% url 'resultado_detalle' ev.pk %}" class="btn btn-sm btn-outline-primary">
                             Ver resultado
@@ -233,7 +192,7 @@
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="7" class="text-center text-secondary py-4">
+                    <td colspan="8" class="text-center text-secondary py-4">
                         Este postulante aún no tiene evaluaciones asignadas.
                     </td>
                 </tr>
@@ -246,15 +205,21 @@
 
 {% block extra_js %}
 <script nonce="{{ request.csp_nonce }}">
-    async function copiarEnlacePaciente() {
-        const campo = document.getElementById('portal-access-link');
-        const aviso = document.getElementById('portal-access-feedback');
+    async function copiarEnlace(button) {
+        const aviso = document.getElementById(button.dataset.feedbackId);
         try {
             if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(campo.value);
+                await navigator.clipboard.writeText(button.dataset.copyLink);
             } else {
+                const campo = document.createElement('textarea');
+                campo.value = button.dataset.copyLink;
+                campo.style.position = 'fixed';
+                campo.style.opacity = '0';
+                document.body.appendChild(campo);
                 campo.select();
-                if (!document.execCommand('copy')) {
+                const copiado = document.execCommand('copy');
+                campo.remove();
+                if (!copiado) {
                     throw new Error('No se pudo copiar el enlace.');
                 }
             }
@@ -265,9 +230,10 @@
             aviso.className = 'small mt-1 text-danger';
         }
     }
-    const btnCopiar = document.getElementById('btn-copiar-enlace');
-    if (btnCopiar) {
-        btnCopiar.addEventListener('click', copiarEnlacePaciente);
-    }
+    document.querySelectorAll('[data-copy-link]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            copiarEnlace(button);
+        });
+    });
 </script>
 {% endblock %}

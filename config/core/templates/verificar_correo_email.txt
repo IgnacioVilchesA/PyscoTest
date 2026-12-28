@@ -1,0 +1,14 @@
+Hola {{ nombre }},
+
+Recibimos una solicitud para crear tu cuenta en PsychoTest.
+
+Tu código de verificación de 6 dígitos es:
+
+{{ codigo }}
+
+Este código expira en {{ minutos_expiracion }} minutos.
+
+Si tú no realizaste esta solicitud, puedes ignorar este correo de forma segura.
+
+Atentamente,
+Equipo PsychoTest

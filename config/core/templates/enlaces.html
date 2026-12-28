@@ -5,8 +5,7 @@
     <div>
         <h1 class="h2 fw-bold mb-1">Enlaces de acceso</h1>
         <p class="text-secondary mb-0">
-            Asignar evaluaciones y revisar accesos individuales. Portal general del postulante:
-            <code>{% url 'paciente_acceso' %}</code>
+            Cada evaluación tiene un enlace privado para compartir directamente con el postulante.
         </p>
     </div>
     <a href="{% url 'pacientes' %}" class="btn btn-outline-primary">
@@ -55,7 +54,17 @@
                             </td>
                             <td>{{ asignacion.instrumento.nombre }}</td>
                             <td><span class="badge text-bg-secondary">{{ asignacion.get_estado_display }}</span></td>
-                            <td><code>/evaluacion/{{ asignacion.token }}/</code></td>
+                            <td>
+                                <a href="{{ asignacion.enlace_compartir }}" target="_blank" rel="noopener">
+                                    {{ asignacion.enlace_compartir }}
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-secondary ms-1"
+                                        data-copy-link="{{ asignacion.enlace_compartir }}"
+                                        data-feedback-id="copy-feedback-{{ asignacion.pk }}">
+                                    Copiar
+                                </button>
+                                <div id="copy-feedback-{{ asignacion.pk }}" class="small" aria-live="polite"></div>
+                            </td>
                         </tr>
                     {% empty %}
                         <tr>
@@ -68,4 +77,22 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script nonce="{{ request.csp_nonce }}">
+    document.querySelectorAll('[data-copy-link]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+            const feedback = document.getElementById(button.dataset.feedbackId);
+            try {
+                await navigator.clipboard.writeText(button.dataset.copyLink);
+                feedback.textContent = 'Enlace copiado.';
+                feedback.className = 'small text-success';
+            } catch (error) {
+                feedback.textContent = 'No se pudo copiar automáticamente. Copia el enlace haciendo clic derecho.';
+                feedback.className = 'small text-danger';
+            }
+        });
+    });
+</script>
 {% endblock %}
